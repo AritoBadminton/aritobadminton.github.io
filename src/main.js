@@ -5,6 +5,7 @@
  * Mọi nghiệp vụ nằm ở services/, mọi thao tác DOM nằm ở components/.
  */
 
+import { initBadmintonMascot } from './components/badminton-mascot.js';
 import { initCategoryView, renderCategoryGrid } from './components/category-view.js';
 import { initContrastControl } from './components/contrast-control.js';
 import { initDashboardView, renderDashboard } from './components/dashboard-view.js';
@@ -146,6 +147,7 @@ async function bootstrap() {
   initReportsView();
   initCategoryView();
   initHealthQuote();
+  initBadmintonMascot();
   initPointerEffects();
   initScrollTop();
   initSearchHotkey();

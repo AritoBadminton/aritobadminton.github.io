@@ -1198,6 +1198,155 @@ td.cell-name {
   }
 }
 
+/* ---------- Linh vật vận động viên cầu lông chạy nhảy ---------- */
+
+.mascot-stage {
+  position: fixed;
+  inset: auto 0 calc(10px + env(safe-area-inset-bottom, 0px)) 0;
+  z-index: 25;
+  height: 100px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.mascot-net {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 32px;
+  will-change: transform;
+}
+
+.mascot-net-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mascot-flying-shuttle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mascot-flying-shuttle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mascot-runner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  background: none;
+  border: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.mascot-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mascot-body {
+  transform-origin: 30px 44px;
+  animation: mascot-bob 0.36s ease-in-out infinite alternate;
+}
+
+.mascot-leg--front {
+  transform-origin: 33px 42px;
+  animation: mascot-stride-a 0.36s ease-in-out infinite alternate;
+}
+
+.mascot-leg--back {
+  transform-origin: 26px 42px;
+  animation: mascot-stride-b 0.36s ease-in-out infinite alternate;
+}
+
+.mascot-racket-arm {
+  transform-origin: 35px 26px;
+  animation: mascot-swing 0.72s ease-in-out infinite alternate;
+}
+
+.mascot-runner.is-smashing .mascot-racket-arm {
+  animation: mascot-smash 0.38s ease-out;
+}
+
+.mascot-shuttle {
+  transform-origin: 46px 28px;
+  animation: mascot-shuttle-hop 0.36s ease-in-out infinite alternate;
+}
+
+@keyframes mascot-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes mascot-stride-a {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes mascot-stride-b {
+  from {
+    transform: rotate(18deg);
+  }
+  to {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes mascot-swing {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes mascot-smash {
+  0% {
+    transform: rotate(-28deg);
+  }
+  50% {
+    transform: rotate(36deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes mascot-shuttle-hop {
+  from {
+    transform: translateY(0) rotate(-6deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(10deg);
+  }
+}
+
 .palette-popover[hidden] {
   display: none;
 }

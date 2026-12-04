@@ -10,7 +10,7 @@ import { qs, qsa } from '../utils/dom.js';
 
 const PALETTE_STORAGE_KEY = 'arito-badminton-palette';
 const DEFAULT_PALETTE = 'lavender';
-const VALID_PALETTES = new Set(['lavender', 'mint', 'ocean', 'peach']);
+const VALID_PALETTES = new Set(['lavender', 'mint', 'ocean', 'peach', 'classic']);
 
 /** Áp dụng bảng màu lên `<html>` và đồng bộ trạng thái nút chọn. */
 function applyPalette(name) {

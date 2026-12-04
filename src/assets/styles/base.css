@@ -140,6 +140,32 @@
   --series-5: #e2a452;
 }
 
+/* Bảng màu cổ điển giữ nguyên sắc độ bản gốc v1.0.0 */
+:root[data-palette='classic'] {
+  --bg: #f6f5f2;
+  --surface: #fcfcfb;
+  --surface-2: #f0efec;
+  --border-base: #e2e0da;
+  --border-strong-base: #c9c6bd;
+  --text-base: #0b0b0b;
+  --text-2-base: #52514e;
+  --text-3-base: #82807a;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --good: #0ca30c;
+  --warn: #fab219;
+  --crit: #d03b3b;
+  --glass-alpha: 100%;
+  --radius: 12px;
+}
+
+:root[data-palette='classic'] body {
+  background: var(--bg);
+}
+
 @media (prefers-color-scheme: dark) {
   :root[data-palette='mint']:not([data-theme='light']) {
     --bg: #121d1a;
@@ -169,6 +195,22 @@
     --border-strong-base: #664c47;
     --series-1: #f29b82;
     --series-5: #f2c477;
+  }
+
+  :root[data-palette='classic']:not([data-theme='light']) {
+    --bg: #131312;
+    --surface: #1a1a19;
+    --surface-2: #232322;
+    --border-base: #2f2f2d;
+    --border-strong-base: #43433f;
+    --text-base: #ffffff;
+    --text-2-base: #c3c2b7;
+    --text-3-base: #8d8c84;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
   }
 }
 
@@ -200,6 +242,22 @@
   --border-strong-base: #664c47;
   --series-1: #f29b82;
   --series-5: #f2c477;
+}
+
+:root[data-theme='dark'][data-palette='classic'] {
+  --bg: #131312;
+  --surface: #1a1a19;
+  --surface-2: #232322;
+  --border-base: #2f2f2d;
+  --border-strong-base: #43433f;
+  --text-base: #ffffff;
+  --text-2-base: #c3c2b7;
+  --text-3-base: #8d8c84;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
 }
 
 * {
