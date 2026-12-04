@@ -234,6 +234,13 @@ export function initBadmintonMascot() {
   refBadge.className = 'mascot-ref-badge';
   refBadge.textContent = 'Tuýt! Lỗi!';
 
+  const scoreboard = document.createElement('div');
+  scoreboard.className = 'mascot-scoreboard';
+  scoreboard.innerHTML =
+    '<span class="mascot-score mascot-score--left" id="mascot-score-left">0</span>' +
+    '<span class="mascot-score-sep">:</span>' +
+    '<span class="mascot-score mascot-score--right" id="mascot-score-right">0</span>';
+
   const shuttle = document.createElement('div');
   shuttle.className = 'mascot-flying-shuttle';
   shuttle.innerHTML = SHUTTLE_SVG;
@@ -244,6 +251,7 @@ export function initBadmintonMascot() {
     crowdLeft,
     crowdRight,
     referee,
+    scoreboard,
     refBadge,
     cheerBadgeLeft,
     cheerBadgeRight,
@@ -256,7 +264,17 @@ export function initBadmintonMascot() {
   );
   document.body.appendChild(stage);
 
-  const CHEERS = ['Cố lên!', 'Hay quá!', 'Đập cầu!', 'Nice!', 'Tuyệt vời!'];
+  const CHEER_TEMPLATES = [
+    (name) => `${name} cố lên!`,
+    (name) => `${name} đỉnh chóp!`,
+    (name) => `Ờ mây zing gút dzóp ${name}!`,
+    (name) => `${name} 10 điểm không có nhưng!`,
+    (name) => `${name} cháy quá!`,
+    (name) => `Quá dữ luôn ${name} ơi!`,
+    (name) => `Mãi keo ${name} ơi!`,
+    (name) => `Gánh team ${name} ơi!`,
+    (name) => `Cú đập chất lượng ${name} ơi!`,
+  ];
   const FAULTS = ['Tuýt! Lỗi chạm lưới!', 'Tuýt! Ngoài sân!', 'Tuýt! Đánh hỏng!'];
   let cheerLeftTimer = 0;
   let cheerRightTimer = 0;
@@ -265,6 +283,22 @@ export function initBadmintonMascot() {
   let rallyCount = 0;
   let nextFaultAt = 5;
   let namesPicked = false;
+  let leftPlayerName = 'Đội Trái';
+  let rightPlayerName = 'Đội Phải';
+  let scoreLeft = 0;
+  let scoreRight = 0;
+
+  const scoreLeftEl = scoreboard.querySelector('#mascot-score-left');
+  const scoreRightEl = scoreboard.querySelector('#mascot-score-right');
+
+  const updateScoreboard = () => {
+    if (scoreLeft >= 11 || scoreRight >= 11) {
+      scoreLeft = 0;
+      scoreRight = 0;
+    }
+    scoreLeftEl.textContent = String(scoreLeft);
+    scoreRightEl.textContent = String(scoreRight);
+  };
 
   const pickTwoPlayerNames = () => {
     const active = store.members.filter((m) => store.activeMembers[m.name]).map((m) => m.name);
@@ -275,8 +309,10 @@ export function initBadmintonMascot() {
     let secondIdx = Math.floor(Math.random() * pool.length);
     if (secondIdx === firstIdx) secondIdx = (firstIdx + 1) % pool.length;
 
-    nameLeft.textContent = pool[firstIdx];
-    nameRight.textContent = pool[secondIdx];
+    leftPlayerName = pool[firstIdx];
+    rightPlayerName = pool[secondIdx];
+    nameLeft.textContent = leftPlayerName;
+    nameRight.textContent = rightPlayerName;
     nameLeft.classList.add('is-visible');
     nameRight.classList.add('is-visible');
     namesPicked = true;
@@ -292,15 +328,15 @@ export function initBadmintonMascot() {
   let lastTime = performance.now();
 
   const showCrowdCheer = (side) => {
-    const msg = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+    const buildCheer = CHEER_TEMPLATES[Math.floor(Math.random() * CHEER_TEMPLATES.length)];
     if (side === 'left') {
-      cheerBadgeLeft.textContent = msg;
+      cheerBadgeLeft.textContent = buildCheer(leftPlayerName);
       cheerBadgeLeft.classList.add('is-visible');
-      cheerLeftTimer = 1400;
+      cheerLeftTimer = 1700;
     } else {
-      cheerBadgeRight.textContent = msg;
+      cheerBadgeRight.textContent = buildCheer(rightPlayerName);
       cheerBadgeRight.classList.add('is-visible');
-      cheerRightTimer = 1400;
+      cheerRightTimer = 1700;
     }
   };
 
@@ -352,8 +388,14 @@ export function initBadmintonMascot() {
       referee.classList.add('is-whistling');
       refBadge.textContent = FAULTS[Math.floor(Math.random() * FAULTS.length)];
       refBadge.classList.add('is-visible');
-      if (side === 'left') playerLeft.classList.add('is-smashing');
-      else playerRight.classList.add('is-smashing');
+      if (side === 'left') {
+        scoreRight += 1;
+        playerLeft.classList.add('is-smashing');
+      } else {
+        scoreLeft += 1;
+        playerRight.classList.add('is-smashing');
+      }
+      updateScoreboard();
     };
 
     if (faultPauseTimer === 0 && flightT >= 1) {
@@ -423,7 +465,8 @@ export function initBadmintonMascot() {
     bleacherLeft.style.transform = `translate3d(${(leftCrowdX + 12).toFixed(1)}px, 0, 0)`;
     bleacherRight.style.transform = `translate3d(${(rightCrowdX + 12).toFixed(1)}px, 0, 0)`;
     referee.style.transform = `translate3d(${(centerX - 18).toFixed(1)}px, 0, 0)`;
-    refBadge.style.transform = `translate3d(${(centerX - 30).toFixed(1)}px, -72px, 0)`;
+    scoreboard.style.transform = `translate3d(${(centerX + 4).toFixed(1)}px, -68px, 0) translateX(-50%)`;
+    refBadge.style.transform = `translate3d(${(centerX - 30).toFixed(1)}px, -94px, 0)`;
     cheerBadgeLeft.style.transform = `translate3d(${(leftCrowdX + 46).toFixed(1)}px, -82px, 0)`;
     cheerBadgeRight.style.transform = `translate3d(${(rightCrowdX + 46).toFixed(1)}px, -82px, 0)`;
 

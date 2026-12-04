@@ -44,10 +44,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="src/assets/styles/base.css?v=50" />
-    <link rel="stylesheet" href="src/assets/styles/layout.css?v=50" />
-    <link rel="stylesheet" href="src/assets/styles/components.css?v=50" />
-    <link rel="stylesheet" href="src/assets/styles/features.css?v=50" />
+    <link rel="stylesheet" href="src/assets/styles/base.css?v=52" />
+    <link rel="stylesheet" href="src/assets/styles/layout.css?v=52" />
+    <link rel="stylesheet" href="src/assets/styles/components.css?v=52" />
+    <link rel="stylesheet" href="src/assets/styles/features.css?v=52" />
   </head>
 
   <body>
@@ -118,7 +118,7 @@
       <nav class="tab-nav" role="tablist" aria-label="Khu vực nội dung">
         <button class="tab-nav__item" role="tab" aria-selected="true" data-panel="dashboard" type="button">Tổng quan</button>
         <button class="tab-nav__item" role="tab" aria-selected="false" data-panel="months" type="button">Đóng quỹ theo tháng</button>
-        <button class="tab-nav__item" role="tab" aria-selected="false" data-panel="ledger" type="button">Sổ thu chi</button>
+        <button class="tab-nav__item admin-only" role="tab" aria-selected="false" data-panel="ledger" type="button">Sổ thu chi</button>
         <button class="tab-nav__item admin-only" role="tab" aria-selected="false" data-panel="reports" type="button">Báo cáo</button>
         <button class="tab-nav__item admin-only" role="tab" aria-selected="false" data-panel="members" type="button">Thành viên</button>
         <button class="tab-nav__item admin-only" role="tab" aria-selected="false" data-panel="categories" type="button">
@@ -395,7 +395,7 @@
       </section>
 
       <!-- ==================== Sổ thu chi ==================== -->
-      <section class="tab-panel" id="panel-ledger" role="tabpanel" aria-label="Sổ thu chi">
+      <section class="tab-panel admin-only" id="panel-ledger" role="tabpanel" aria-label="Sổ thu chi">
         <div class="card admin-only" style="margin-bottom: 16px">
           <div class="card__header" style="padding-bottom: 11px">
             <button class="btn admin-only" id="ledger-add-toggle" type="button">+ Thêm giao dịch</button>
@@ -889,6 +889,6 @@
       </svg>
     </button>
 
-    <script type="module" src="src/main.js?v=50"></script>
+    <script type="module" src="src/main.js?v=52"></script>
   </body>
 </html>

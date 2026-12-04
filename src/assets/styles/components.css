@@ -1392,6 +1392,37 @@ td.cell-name {
   opacity: 1;
 }
 
+.mascot-scoreboard {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mascot-score--left {
+  color: var(--series-1);
+}
+
+.mascot-score--right {
+  color: var(--series-3);
+}
+
+.mascot-score-sep {
+  color: var(--text-3);
+}
+
 .mascot-player-name {
   position: absolute;
   bottom: 0;

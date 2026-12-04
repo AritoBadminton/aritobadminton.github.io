@@ -57,7 +57,12 @@ const tabsHien = () =>
 
 check('không còn thanh "chế độ chỉ xem"', await page.isVisible('#readonly-bar'), false);
 check('không còn nút Đăng nhập trong thanh đó', await page.$('#readonly-login'), null);
-check('khách thấy ba tab công khai', await tabsHien(), ['Tổng quan', 'Đóng quỹ theo tháng', 'Sổ thu chi']);
+check('khách thấy hai tab công khai', await tabsHien(), ['Tổng quan', 'Đóng quỹ theo tháng']);
+check(
+  'tab Sổ thu chi chỉ dành cho admin',
+  await page.$eval('[data-panel="ledger"]', (e) => getComputedStyle(e).display),
+  'none',
+);
 check(
   'tab Thành viên chỉ dành cho admin',
   await page.$eval('[data-panel="members"]', (e) => getComputedStyle(e).display),
@@ -73,13 +78,10 @@ check('nhưng vẫn thấy các ô số liệu ở Tổng quan', await page.isVi
 check('vẫn còn nút đăng nhập trên đầu trang', await page.isVisible('#auth-toggle'), true);
 check('nút đó ghi rõ là để đăng nhập', (await page.textContent('#auth-toggle')).includes('Đăng nhập'), true);
 
-// Sổ thu chi mở cho cả khách đọc — đó là điểm minh bạch cố ý — nhưng mọi lối
-// ghi vào sổ vẫn phải khoá.
-await page.click('[data-panel="ledger"]');
-await page.waitForTimeout(500);
-check('khách mở được Sổ thu chi', await page.isVisible('#panel-ledger'), true);
-check('khách đọc được bảng giao dịch', await page.isVisible('#ledger-table'), true);
-check('nhưng khách không có khu Thêm giao dịch', await page.isVisible('#ledger-add-toggle'), false);
+// Sổ thu chi nay chỉ dành cho admin — khách bấm vào không mở được.
+await page.click('[data-panel="ledger"]', { force: true });
+await page.waitForTimeout(300);
+check('khách không mở được Sổ thu chi', await page.isVisible('#panel-ledger'), false);
 
 // Bấm thẳng vào tab đang ẩn thì vẫn không mở được — cả hai tab riêng admin.
 await page.evaluate(() => document.querySelector('[data-panel="members"]').click());
@@ -157,7 +159,6 @@ check(
 check('người này vẫn không thấy tab admin', await tabsHien(), [
   'Tổng quan',
   'Đóng quỹ theo tháng',
-  'Sổ thu chi',
 ]);
 check('người này cũng không thấy Giao dịch gần đây', await page.isVisible('#recent-card'), false);
 
