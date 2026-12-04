@@ -12,6 +12,7 @@ import {
 import { requestRender } from '../state/render-bus.js';
 import { escapeHtml, qs, qsa, setVisible, showToast } from '../utils/dom.js';
 import { formatCurrency, formatNumber, parseAmount } from '../utils/format.js';
+import { createTableSort } from '../utils/table-sort.js';
 
 /** Biểu tượng cây bút, dùng chung với nút "Cập nhật" ở Sổ thu chi. */
 const EDIT_ICON = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>`;
@@ -25,6 +26,20 @@ let editingCategoryId = '';
 
 /** Id danh mục đang chờ xác nhận xoá, rỗng khi hộp thoại đang đóng. */
 let deleteTargetId = '';
+
+const CATEGORY_COMPARATORS = {
+  name: (a, b) => a.name.localeCompare(b.name, 'vi'),
+  type: (a, b) => a.type.localeCompare(b.type),
+  defaultAmount: (a, b) => (a.defaultAmount ?? 0) - (b.defaultAmount ?? 0),
+  defaultDesc: (a, b) => (a.defaultDesc ?? '').localeCompare(b.defaultDesc ?? '', 'vi'),
+};
+
+const categoryTableSort = createTableSort({
+  containerSelector: '#panel-categories',
+  defaultField: 'name',
+  defaultDirection: 1,
+  onChange: () => renderCategoryGrid(),
+});
 
 /* ---------- Form thêm/sửa ---------- */
 
@@ -153,9 +168,8 @@ export function renderCategoryGrid() {
   const canManage = canManageCategories();
   setVisible(qs('#category-add-toggle'), canManage, 'inline-flex');
 
-  const rows = getAllCategories()
-    .filter((item) => filterType === 'all' || item.type === filterType)
-    .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+  const filtered = getAllCategories().filter((item) => filterType === 'all' || item.type === filterType);
+  const rows = categoryTableSort.sortRows(filtered, CATEGORY_COMPARATORS);
 
   qs('#category-table').innerHTML = rows.length
     ? rows
@@ -202,6 +216,7 @@ export function renderCategoryGrid() {
 
 /** Gắn toàn bộ sự kiện cho trang Danh mục giao dịch. */
 export function initCategoryView() {
+  categoryTableSort.bind();
   qsa('#category-type-toggle .segmented__item').forEach((button) => {
     button.addEventListener('click', () => {
       qsa('#category-type-toggle .segmented__item').forEach((item) => {

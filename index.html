@@ -18,7 +18,7 @@
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-3/7cEJYvrmvzNhMDfJ7iIyBRR9YHGAaYc7I3FisrRQk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com; font-src 'self'; object-src 'none'; base-uri 'self'"
+      content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-3/7cEJYvrmvzNhMDfJ7iIyBRR9YHGAaYc7I3FisrRQk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'self'"
     />
     <link
       rel="icon"
@@ -40,10 +40,14 @@
       }
     </script>
 
-    <link rel="stylesheet" href="src/assets/styles/base.css?v=21" />
-    <link rel="stylesheet" href="src/assets/styles/layout.css?v=21" />
-    <link rel="stylesheet" href="src/assets/styles/components.css?v=21" />
-    <link rel="stylesheet" href="src/assets/styles/features.css?v=21" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="src/assets/styles/base.css?v=32" />
+    <link rel="stylesheet" href="src/assets/styles/layout.css?v=32" />
+    <link rel="stylesheet" href="src/assets/styles/components.css?v=32" />
+    <link rel="stylesheet" href="src/assets/styles/features.css?v=32" />
   </head>
 
   <body>
@@ -63,7 +67,8 @@
         </div>
         <div class="app-header__spacer"></div>
         <span class="pill pill--live" id="presence-badge" style="display: none" title="Số người đang xem trang cùng lúc (ước lượng)">
-          👀 <span id="presence-count">0</span> đang xem
+          <img class="pixi-inline-icon" src="src/assets/icons/presence.svg" alt="" aria-hidden="true" />
+          <span id="presence-count">0</span> đang xem
         </span>
         <button
           class="btn--icon live-only"
@@ -104,7 +109,9 @@
           </svg>
         </button>
         <button class="btn--auth" id="auth-toggle" type="button">
-          <span id="auth-icon">🔒</span><span id="auth-label">Đăng nhập</span>
+          <img class="pixi-inline-icon" id="auth-icon" src="src/assets/icons/lock.svg" alt="" aria-hidden="true" /><span id="auth-label"
+            >Đăng nhập</span
+          >
         </button>
         <button class="btn--icon" id="theme-toggle" type="button" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -293,21 +300,33 @@
       <section class="tab-panel" id="panel-dashboard" role="tabpanel" aria-label="Tổng quan">
         <div class="grid grid--auto">
           <div class="card stat-tile">
-            <div class="stat-tile__label">Số dư quỹ hiện tại</div>
+            <div class="stat-tile__label">
+              <span class="pixi-icon" aria-hidden="true"><img src="src/assets/icons/wallet.svg" alt="" /></span>
+              Số dư quỹ hiện tại
+            </div>
             <div class="stat-tile__value stat-tile__value--positive" id="kpi-balance">—</div>
           </div>
           <div class="card stat-tile admin-only">
-            <div class="stat-tile__label"><i class="color-dot" style="background: var(--series-1)"></i>Tổng thu</div>
+            <div class="stat-tile__label">
+              <span class="pixi-icon" aria-hidden="true"><img src="src/assets/icons/income.svg" alt="" /></span>
+              <i class="color-dot" style="background: var(--series-1)"></i>Tổng thu
+            </div>
             <div class="stat-tile__value" id="kpi-income">—</div>
             <div class="stat-tile__footnote" id="kpi-income-note"></div>
           </div>
           <div class="card stat-tile admin-only">
-            <div class="stat-tile__label"><i class="color-dot" style="background: var(--series-2)"></i>Tổng chi</div>
+            <div class="stat-tile__label">
+              <span class="pixi-icon" aria-hidden="true"><img src="src/assets/icons/expense.svg" alt="" /></span>
+              <i class="color-dot" style="background: var(--series-2)"></i>Tổng chi
+            </div>
             <div class="stat-tile__value" id="kpi-expense">—</div>
             <div class="stat-tile__footnote" id="kpi-expense-note"></div>
           </div>
           <div class="card stat-tile">
-            <div class="stat-tile__label">Thành viên đang tham gia</div>
+            <div class="stat-tile__label">
+              <span class="pixi-icon" aria-hidden="true"><img src="src/assets/icons/members.svg" alt="" /></span>
+              Thành viên đang tham gia
+            </div>
             <div class="stat-tile__value" id="kpi-members">—</div>
           </div>
         </div>
@@ -366,11 +385,11 @@
               <table>
                 <thead>
                   <tr>
-                    <th>Ngày</th>
-                    <th>Loại</th>
-                    <th>Nội dung</th>
-                    <th>Danh mục</th>
-                    <th class="cell-num">Số tiền</th>
+                    <th data-sort="date" data-sort-default="-1">Ngày</th>
+                    <th data-sort="type">Loại</th>
+                    <th data-sort="desc">Nội dung</th>
+                    <th data-sort="cat">Danh mục</th>
+                    <th class="cell-num" data-sort="amount" data-sort-default="-1">Số tiền</th>
                   </tr>
                 </thead>
                 <tbody id="recent-table"></tbody>
@@ -438,18 +457,18 @@
           </div>
           <select id="filter-month" aria-label="Lọc theo tháng"></select>
           <select id="filter-category" aria-label="Lọc theo danh mục"></select>
-          <input type="search" id="filter-keyword" placeholder="Tìm nội dung giao dịch…" aria-label="Tìm giao dịch" />
+          <input type="search" id="filter-keyword" placeholder="Tìm nội dung giao dịch… (Ctrl+F)" aria-label="Tìm giao dịch" />
         </div>
 
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
-                <th data-sort="date" style="cursor: pointer">Ngày ⇅</th>
-                <th>Loại</th>
-                <th>Giao dịch</th>
-                <th>Nội dung</th>
-                <th class="cell-num" data-sort="amount" style="cursor: pointer">Số tiền ⇅</th>
+                <th data-sort="date" data-sort-default="-1">Ngày</th>
+                <th data-sort="type">Loại</th>
+                <th data-sort="cat">Giao dịch</th>
+                <th data-sort="desc">Nội dung</th>
+                <th class="cell-num" data-sort="amount" data-sort-default="-1">Số tiền</th>
                 <th class="admin-only" style="width: 100px"></th>
               </tr>
             </thead>
@@ -480,10 +499,10 @@
             <thead>
               <tr>
                 <th style="width: 40px"></th>
-                <th>Tên danh mục</th>
-                <th>Loại</th>
-                <th class="cell-num">Số tiền mặc định</th>
-                <th>Nội dung mặc định</th>
+                <th data-sort="name">Tên danh mục</th>
+                <th data-sort="type">Loại</th>
+                <th class="cell-num" data-sort="defaultAmount" data-sort-default="-1">Số tiền mặc định</th>
+                <th data-sort="defaultDesc">Nội dung mặc định</th>
                 <th style="width: 90px"></th>
               </tr>
             </thead>
@@ -496,7 +515,7 @@
       <!-- ==================== Thành viên ==================== -->
       <section class="tab-panel" id="panel-members" role="tabpanel" aria-label="Thành viên">
         <div class="toolbar">
-          <input type="search" id="members-keyword" placeholder="Tìm tên thành viên…" aria-label="Tìm thành viên" />
+          <input type="search" id="members-keyword" placeholder="Tìm tên thành viên… (Ctrl+F)" aria-label="Tìm thành viên" />
           <select id="members-sort" aria-label="Sắp xếp thành viên">
             <option value="stt">Sắp xếp: Số thứ tự</option>
             <option value="total">Sắp xếp: Tổng đóng góp</option>
@@ -560,13 +579,15 @@
           <table>
             <thead>
               <tr>
-                <th style="width: 96px" title="Tick để đánh dấu thành viên còn sinh hoạt">Hoạt động</th>
-                <th style="width: 74px" title="Số thứ tự tự đặt, dùng chung cho cả ba mục lọc">STT</th>
-                <th>Thành viên</th>
-                <th class="cell-num">Tổng đã đóng</th>
-                <th class="cell-num">Số tháng</th>
-                <th class="cell-num">Đã đóng đủ</th>
-                <th style="width: 130px">Tỷ lệ</th>
+                <th style="width: 96px" data-sort="active" data-sort-default="-1" title="Tick để đánh dấu thành viên còn sinh hoạt">
+                  Hoạt động
+                </th>
+                <th style="width: 74px" data-sort="stt" title="Số thứ tự tự đặt, dùng chung cho cả ba mục lọc">STT</th>
+                <th data-sort="name">Thành viên</th>
+                <th class="cell-num" data-sort="total" data-sort-default="-1">Tổng đã đóng</th>
+                <th class="cell-num" data-sort="months" data-sort-default="-1">Số tháng</th>
+                <th class="cell-num" data-sort="paidMonths" data-sort-default="-1">Đã đóng đủ</th>
+                <th style="width: 130px" data-sort="rate" data-sort-default="-1">Tỷ lệ</th>
                 <th>Tháng có tên gần nhất</th>
                 <th class="admin-only" style="width: 44px"></th>
               </tr>
@@ -641,7 +662,7 @@
 
         <div class="toolbar">
           <select id="month-picker" aria-label="Chọn tháng"></select>
-          <input type="search" id="month-keyword" placeholder="Tìm tên thành viên…" aria-label="Tìm thành viên" />
+          <input type="search" id="month-keyword" placeholder="Tìm tên thành viên… (Ctrl+F)" aria-label="Tìm thành viên" />
         </div>
 
         <div class="grid grid--dues">
@@ -656,10 +677,10 @@
                   <thead id="dues-thead">
                     <tr>
                       <th></th>
-                      <th>Thành viên</th>
-                      <th class="cell-num" style="width: 118px">Số tiền</th>
-                      <th style="width: 150px">Trạng thái</th>
-                      <th style="min-width: 150px">Ghi chú</th>
+                      <th data-sort="name">Thành viên</th>
+                      <th class="cell-num" data-sort="amount" data-sort-default="-1" style="width: 118px">Số tiền</th>
+                      <th data-sort="status" style="width: 150px">Trạng thái</th>
+                      <th data-sort="note" style="min-width: 150px">Ghi chú</th>
                     </tr>
                   </thead>
                   <tbody id="dues-table"></tbody>
@@ -698,7 +719,7 @@
                   <div class="qr-panel__bank" id="qr-bank"></div>
                   <div class="qr-panel__note" id="qr-note">Quét mã bằng app ngân hàng · chuyển xong nhắn Zalo cho thủ quỹ</div>
                 </div>
-                <a class="qr-panel__image" id="qr-link" target="_blank" rel="noopener" title="Bấm để xem mã lớn">
+                <a class="qr-panel__image" id="qr-link" href="#" title="Bấm để xem mã lớn" aria-label="Xem mã QR chuyển khoản lớn">
                   <img id="qr-image" alt="Mã QR chuyển khoản đóng quỹ" />
                 </a>
               </div>
@@ -708,7 +729,25 @@
       </section>
     </div>
 
+    <div class="modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-heading" hidden>
+      <div class="modal__box">
+        <h3 id="qr-modal-heading">Mã QR chuyển khoản đóng quỹ</h3>
+        <img class="qr-modal__image" id="qr-modal-image" alt="Mã QR chuyển khoản đóng quỹ" />
+        <p class="text-muted qr-modal__info" id="qr-modal-info"></p>
+        <div class="modal__actions">
+          <button class="btn" id="qr-modal-close" type="button">Đóng</button>
+        </div>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <button class="scroll-top" id="scroll-top-btn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5" />
+        <path d="M5 12l7-7 7 7" />
+      </svg>
+    </button>
 
     <script type="module" src="src/main.js"></script>
   </body>

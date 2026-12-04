@@ -7,11 +7,14 @@
 
 import { initCategoryView, renderCategoryGrid } from './components/category-view.js';
 import { initDashboardView, renderDashboard } from './components/dashboard-view.js';
+import { initHealthQuote } from './components/health-quote.js';
 import { initLedgerView, renderLedger, renderLedgerFilters } from './components/ledger-view.js';
 import { applyAuthState, initLoginModal, restoreAuthState } from './components/login-modal.js';
 import { initMembersView, renderMembers } from './components/members-view.js';
 import { initMonthsView, renderMonthPicker, renderMonths } from './components/months-view.js';
+import { initPointerEffects } from './components/pointer-effects.js';
 import { renderPresenceBadge } from './components/presence-badge.js';
+import { initScrollTop } from './components/scroll-top.js';
 import { initTabNav } from './components/tab-nav.js';
 import { initThemeToggle } from './components/theme-toggle.js';
 import { isFirebaseMode, loadFirebase } from './services/data-source.js';
@@ -105,6 +108,21 @@ async function startStaticMode() {
   requestRender();
 }
 
+/** Gắn phím tắt Ctrl+F (hoặc Cmd+F) để trỏ thẳng vào ô tìm kiếm của tab đang mở. */
+function initSearchHotkey() {
+  document.addEventListener('keydown', (event) => {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+    if (event.key.toLowerCase() !== 'f') return;
+
+    const searchInput = qs('.tab-panel.is-active input[type="search"]');
+    if (!searchInput || searchInput.offsetParent === null) return;
+
+    event.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  });
+}
+
 /** Khởi động ứng dụng. */
 async function bootstrap() {
   initThemeToggle();
@@ -115,6 +133,10 @@ async function bootstrap() {
   initMembersView();
   initMonthsView();
   initCategoryView();
+  initHealthQuote();
+  initPointerEffects();
+  initScrollTop();
+  initSearchHotkey();
   registerRenderers();
 
   try {

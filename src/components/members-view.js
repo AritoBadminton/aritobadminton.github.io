@@ -22,6 +22,7 @@ import { requestRender } from '../state/render-bus.js';
 import { store } from '../state/store.js';
 import { copyToClipboard, escapeHtml, flashButtonLabel, qs, qsa, setVisible } from '../utils/dom.js';
 import { formatCurrency, formatMonthLabel } from '../utils/format.js';
+import { createTableSort } from '../utils/table-sort.js';
 
 /** Bộ lọc trạng thái hiện tại: 'all' | 'active' | 'inactive'. */
 let statusFilter = 'all';
@@ -49,6 +50,30 @@ const SORT_COMPARATORS = {
   months: (a, b) => b.months - a.months,
   name: (a, b) => a.name.localeCompare(b.name, 'vi'),
 };
+
+const HEADER_COMPARATORS = {
+  active: (a, b) => Number(Boolean(store.activeMembers[a.name])) - Number(Boolean(store.activeMembers[b.name])),
+  stt: (a, b) => compareByOrder(a, b) || a.total - b.total,
+  name: (a, b) => a.name.localeCompare(b.name, 'vi'),
+  total: (a, b) => a.total - b.total,
+  months: (a, b) => a.months - b.months,
+  paidMonths: (a, b) => a.paidMonths - b.paidMonths,
+  rate: (a, b) => getPaidRate(a) - getPaidRate(b),
+};
+
+const membersTableSort = createTableSort({
+  containerSelector: '#panel-members',
+  defaultField: 'stt',
+  defaultDirection: 1,
+  onChange: () => {
+    const field = membersTableSort.getField();
+    if (field in SORT_COMPARATORS) {
+      qs('#members-sort').value = field;
+    }
+    currentPage = 1;
+    renderMembers();
+  },
+});
 
 /** Màu thanh tỷ lệ theo mức độ đóng đủ. */
 function getRateColor(rate) {
@@ -343,14 +368,15 @@ export function renderMembers() {
   const keyword = qs('#members-keyword').value.trim().toLowerCase();
   const sortKey = qs('#members-sort').value;
 
-  const rows = store.members
-    .filter((member) => {
-      const matchesKeyword = !keyword || member.name.toLowerCase().includes(keyword);
-      const isActive = Boolean(store.activeMembers[member.name]);
-      const matchesStatus = statusFilter === 'all' || (statusFilter === 'active' ? isActive : !isActive);
-      return matchesKeyword && matchesStatus;
-    })
-    .sort(SORT_COMPARATORS[sortKey]);
+  const filtered = store.members.filter((member) => {
+    const matchesKeyword = !keyword || member.name.toLowerCase().includes(keyword);
+    const isActive = Boolean(store.activeMembers[member.name]);
+    const matchesStatus = statusFilter === 'all' || (statusFilter === 'active' ? isActive : !isActive);
+    return matchesKeyword && matchesStatus;
+  });
+  const rows = membersTableSort.getField()
+    ? membersTableSort.sortRows(filtered, HEADER_COMPARATORS)
+    : filtered.sort(SORT_COMPARATORS[sortKey]);
 
   const pageCount = Math.max(1, Math.ceil(rows.length / MEMBER_PAGE_SIZE));
   currentPage = Math.min(currentPage, pageCount);
@@ -479,11 +505,17 @@ export function initMembersView() {
   });
   qs('#members-add-order').addEventListener('input', checkNewMemberOrder);
 
-  ['#members-keyword', '#members-sort'].forEach((selector) => {
-    qs(selector).addEventListener('input', () => {
-      currentPage = 1;
-      renderMembers();
-    });
+  membersTableSort.bind();
+
+  qs('#members-keyword').addEventListener('input', () => {
+    currentPage = 1;
+    renderMembers();
+  });
+  qs('#members-sort').addEventListener('input', () => {
+    const sortKey = qs('#members-sort').value;
+    membersTableSort.setSort(sortKey, sortKey === 'stt' || sortKey === 'name' ? 1 : -1);
+    currentPage = 1;
+    renderMembers();
   });
 
   qs('#members-prev').addEventListener('click', () => handleChangePage(-1));

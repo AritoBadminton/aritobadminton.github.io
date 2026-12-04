@@ -1,7 +1,30 @@
+# Thư mục cài đặt và file tạm
 node_modules/
-.DS_Store
+tmp/
+temp/
 *.log
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Trình soạn thảo / IDE
 .vscode/
+.idea/
+*.swp
+*.swo
+
+# Biến môi trường và cấu hình cục bộ
+.env
+.env.*
+*.local
+
+# Kết quả kiểm thử (Playwright)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
 
 # Chỉ mục cục bộ của công cụ phân tích mã, không thuộc về repo công khai
 .codegraph/

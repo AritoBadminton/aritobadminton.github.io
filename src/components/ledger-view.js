@@ -43,6 +43,7 @@ import {
   getCategoryColor,
   parseAmount,
 } from '../utils/format.js';
+import { createTableSort } from '../utils/table-sort.js';
 
 /* ---------- Trạng thái riêng của trang ---------- */
 
@@ -73,9 +74,22 @@ let deleteTargetId = '';
 
 /** Tháng đang lọc, giữ lại khi mở rộng danh sách tháng. */
 let selectedMonthFilter = '';
-let sortField = 'date';
-let sortDirection = -1;
 let newEntryType = 'chi';
+
+const LEDGER_COMPARATORS = {
+  date: (a, b) => a.date.localeCompare(b.date),
+  type: (a, b) => a.type.localeCompare(b.type),
+  cat: (a, b) => (a.cat ?? '').localeCompare(b.cat ?? '', 'vi'),
+  desc: (a, b) => (a.desc ?? '').localeCompare(b.desc ?? '', 'vi'),
+  amount: (a, b) => a.amount - b.amount,
+};
+
+const ledgerTableSort = createTableSort({
+  containerSelector: '#panel-ledger',
+  defaultField: 'date',
+  defaultDirection: -1,
+  onChange: () => renderLedger(),
+});
 
 /** Id dòng đang mở trong form cập nhật, rỗng khi form đang đóng hoặc đang ở chế độ sao chép. */
 let editingId = '';
@@ -126,12 +140,7 @@ function getScopedDues() {
 /** Danh sách hiện trên bảng: thêm nút Thu/Chi và sắp xếp theo cột đang chọn. */
 function getFilteredRows() {
   const rows = getScopedRows().filter((item) => filterType === 'all' || item.type === filterType);
-
-  return rows.sort((a, b) => {
-    const left = sortField === 'date' ? a.date : a.amount;
-    const right = sortField === 'date' ? b.date : b.amount;
-    return (left < right ? -1 : left > right ? 1 : 0) * sortDirection;
-  });
+  return ledgerTableSort.sortRows(rows, LEDGER_COMPARATORS);
 }
 
 /** Cập nhật thanh nhắc "chưa lưu chung". */
@@ -621,17 +630,7 @@ export function initLedgerView() {
     qs(selector).addEventListener('input', renderLedger);
   });
 
-  qsa('#panel-ledger th[data-sort]').forEach((header) => {
-    header.addEventListener('click', () => {
-      const field = header.dataset.sort;
-      if (sortField === field) sortDirection *= -1;
-      else {
-        sortField = field;
-        sortDirection = -1;
-      }
-      renderLedger();
-    });
-  });
+  ledgerTableSort.bind();
 
   qsa('#new-type-toggle .segmented__item').forEach((button) => {
     button.addEventListener('click', () => {

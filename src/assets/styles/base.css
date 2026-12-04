@@ -1,79 +1,88 @@
 /* ============================================================
-   base.css — biến thiết kế, reset và kiểu chữ nền tảng
+   base.css — biến thiết kế, reset và kiểu chữ nền tảng (Pastel Soft UI)
    ============================================================ */
 
 :root {
   color-scheme: light;
 
-  /* Nền và bề mặt */
-  --bg: #f6f5f2;
-  --surface: #fcfcfb;
-  --surface-2: #f0efec;
+  /* Nền và bề mặt pastel dịu mắt */
+  --bg: #faf7fc;
+  --surface: #ffffff;
+  --surface-2: #f4eff9;
 
-  /* Đường viền */
-  --border: #e2e0da;
-  --border-strong: #c9c6bd;
+  /* Đường viền pastel mềm */
+  --border: #e7dff0;
+  --border-strong: #d1c4e0;
 
-  /* Chữ */
-  --text: #0b0b0b;
-  --text-2: #52514e;
-  --text-3: #82807a;
+  /* Chữ tím than đậm bảo đảm độ tương phản >= 4.5:1 */
+  --text: #27233a;
+  --text-2: #564f6e;
+  --text-3: #6e6685;
 
-  /* Màu chuỗi dữ liệu cho biểu đồ và danh mục */
-  --series-1: #2a78d6;
-  --series-2: #eb6834;
-  --series-3: #1baf7a;
-  --series-4: #eda100;
-  --series-5: #e87ba4;
+  /* Bảng màu pastel cho chuỗi dữ liệu, nút và danh mục */
+  --series-1: #6e75d6;
+  --series-2: #eb8c75;
+  --series-3: #45a88c;
+  --series-4: #d99f3b;
+  --series-5: #d671a5;
 
-  /* Màu trạng thái */
-  --good: #0ca30c;
-  --warn: #fab219;
-  --crit: #d03b3b;
+  /* Màu trạng thái pastel nhưng đủ đậm để đọc chữ rõ */
+  --good: #288f60;
+  --warn: #c7831e;
+  --crit: #cf526b;
 
-  /* Hiệu ứng và bo góc */
-  --shadow: 0 1px 2px rgb(0 0 0 / 5%), 0 4px 16px rgb(0 0 0 / 4%);
-  --radius: 12px;
+  /* Đổ bóng mềm và bo góc thân thiện */
+  --shadow: 0 2px 6px rgb(98 78 132 / 6%), 0 10px 26px rgb(98 78 132 / 7%);
+  --shadow-hover: 0 4px 12px rgb(98 78 132 / 10%), 0 14px 32px rgb(98 78 132 / 9%);
+  --radius: 14px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
 
-    --bg: #131312;
-    --surface: #1a1a19;
-    --surface-2: #232322;
-    --border: #2f2f2d;
-    --border-strong: #43433f;
-    --text: #ffffff;
-    --text-2: #c3c2b7;
-    --text-3: #8d8c84;
-    --series-1: #3987e5;
-    --series-2: #d95926;
-    --series-3: #199e70;
-    --series-4: #c98500;
-    --series-5: #d55181;
-    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
+    --bg: #171522;
+    --surface: #211e30;
+    --surface-2: #2a263c;
+    --border: #37324e;
+    --border-strong: #4b4469;
+    --text: #f6f3fb;
+    --text-2: #cbc4de;
+    --text-3: #9b92b5;
+    --series-1: #969ef2;
+    --series-2: #f6ad97;
+    --series-3: #6bd1b4;
+    --series-4: #f2c977;
+    --series-5: #ed9ac5;
+    --good: #62cf9c;
+    --warn: #f2c36b;
+    --crit: #f08095;
+    --shadow: 0 2px 8px rgb(0 0 0 / 28%), 0 12px 28px rgb(0 0 0 / 24%);
+    --shadow-hover: 0 4px 14px rgb(0 0 0 / 36%), 0 16px 34px rgb(0 0 0 / 30%);
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #131312;
-  --surface: #1a1a19;
-  --surface-2: #232322;
-  --border: #2f2f2d;
-  --border-strong: #43433f;
-  --text: #ffffff;
-  --text-2: #c3c2b7;
-  --text-3: #8d8c84;
-  --series-1: #3987e5;
-  --series-2: #d95926;
-  --series-3: #199e70;
-  --series-4: #c98500;
-  --series-5: #d55181;
-  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
+  --bg: #171522;
+  --surface: #211e30;
+  --surface-2: #2a263c;
+  --border: #37324e;
+  --border-strong: #4b4469;
+  --text: #f6f3fb;
+  --text-2: #cbc4de;
+  --text-3: #9b92b5;
+  --series-1: #969ef2;
+  --series-2: #f6ad97;
+  --series-3: #6bd1b4;
+  --series-4: #f2c977;
+  --series-5: #ed9ac5;
+  --good: #62cf9c;
+  --warn: #f2c36b;
+  --crit: #f08095;
+  --shadow: 0 2px 8px rgb(0 0 0 / 28%), 0 12px 28px rgb(0 0 0 / 24%);
+  --shadow-hover: 0 4px 14px rgb(0 0 0 / 36%), 0 16px 34px rgb(0 0 0 / 30%);
 }
 
 * {
@@ -88,6 +97,7 @@ body {
 
 body {
   font-family:
+    'Plus Jakarta Sans',
     'Inter',
     'Segoe UI',
     system-ui,
@@ -96,14 +106,24 @@ body {
     Arial,
     sans-serif;
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--text);
-  background: var(--bg);
+  background:
+    radial-gradient(55% 42% at 12% 8%, color-mix(in srgb, var(--series-1) 20%, transparent) 0%, transparent 68%),
+    radial-gradient(45% 38% at 52% 4%, color-mix(in srgb, var(--series-3) 16%, transparent) 0%, transparent 65%),
+    radial-gradient(50% 42% at 88% 10%, color-mix(in srgb, var(--series-5) 18%, transparent) 0%, transparent 68%),
+    var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: var(--series-1);
+}
+
+/* Viền focus rõ ràng cho điều hướng bằng bàn phím theo chuẩn accessibility. */
+:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 2px;
 }
 
 code {
@@ -128,4 +148,13 @@ code {
 
 .is-hidden {
   display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

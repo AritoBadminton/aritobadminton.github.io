@@ -19,7 +19,8 @@ export function applyAuthState() {
   const shortName = store.authEmail.split('@')[0];
 
   document.body.classList.toggle('is-admin', store.isAdmin);
-  qs('#auth-icon').textContent = store.isAdmin ? '✓' : signedIn ? '!' : '🔒';
+  const iconName = store.isAdmin ? 'admin-check' : signedIn ? 'warn' : 'lock';
+  qs('#auth-icon').src = `src/assets/icons/${iconName}.svg`;
   qs('#auth-label').textContent = signedIn ? shortName || 'Admin' : 'Đăng nhập';
   qs('#auth-toggle').title = signedIn ? 'Bấm để đăng xuất' : 'Đăng nhập để chỉnh sửa';
   // Khách chưa đăng nhập không cần thanh nhắc nào; chỉ người đăng nhập được mà
@@ -212,9 +213,6 @@ export function initLoginModal() {
   });
   qs('#login-submit').addEventListener('click', handleSubmit);
   qs('#login-cancel').addEventListener('click', closeLoginModal);
-  qs('#login-modal').addEventListener('click', (event) => {
-    if (event.target.id === 'login-modal') closeLoginModal();
-  });
   ['#login-username', '#login-password'].forEach((selector) => {
     qs(selector).addEventListener('keydown', (event) => {
       if (event.key === 'Enter') handleSubmit();

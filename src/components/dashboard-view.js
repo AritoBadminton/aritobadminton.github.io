@@ -24,11 +24,27 @@ import { requestRender } from '../state/render-bus.js';
 import { store } from '../state/store.js';
 import { copyToClipboard, escapeHtml, isSafeUrl, qs, qsa, setVisible } from '../utils/dom.js';
 import { formatCurrency, formatDateLabel, formatNoteHtml } from '../utils/format.js';
+import { createTableSort } from '../utils/table-sort.js';
 
 const CHECK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg>`;
 const TRASH_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>`;
 const CHAT_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9.9 9.9 0 01-4.2-.9L3 20.5l1.5-4.4A8.4 8.4 0 1121 11.5z"/></svg>`;
 const PIN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+
+const RECENT_COMPARATORS = {
+  date: (a, b) => a.date.localeCompare(b.date),
+  type: (a, b) => a.type.localeCompare(b.type),
+  desc: (a, b) => (a.desc ?? '').localeCompare(b.desc ?? '', 'vi'),
+  cat: (a, b) => (a.cat ?? '').localeCompare(b.cat ?? '', 'vi'),
+  amount: (a, b) => a.amount - b.amount,
+};
+
+const recentTableSort = createTableSort({
+  containerSelector: '#recent-card',
+  defaultField: 'date',
+  defaultDirection: -1,
+  onChange: () => renderRecentTable(),
+});
 
 /* ---------- Xử lý sự kiện ---------- */
 
@@ -310,10 +326,33 @@ export function renderQrPanel() {
   panel.style.display = '';
   qs('#qr-image').src = safeImage;
   qs('#qr-link').href = safeImage;
+  qs('#qr-modal-image').src = safeImage;
+  qs('#qr-modal-info').textContent = [qrConfig.name, qrConfig.account, qrConfig.bank].filter(Boolean).join(' · ');
   qs('#qr-name').textContent = qrConfig.name ?? '';
   qs('#qr-account').textContent = qrConfig.account ?? '';
   qs('#qr-bank').textContent = qrConfig.bank ?? '';
   if (qrConfig.note) qs('#qr-note').textContent = qrConfig.note;
+}
+
+/** Vẽ bảng 10 giao dịch gần nhất theo tiêu chí sắp xếp đang chọn. */
+function renderRecentTable() {
+  const latest = [...store.transactions]
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+    .slice(0, RECENT_TRANSACTION_COUNT);
+  const recent = recentTableSort.sortRows(latest, RECENT_COMPARATORS);
+  qs('#recent-table').innerHTML = recent
+    .map(
+      (item) => `<tr>
+        <td>${formatDateLabel(item.date)}</td>
+        <td><span class="pill ${item.type === 'thu' ? 'pill--income' : 'pill--expense'}">${item.type === 'thu' ? 'Thu' : 'Chi'}</span></td>
+        <td class="cell-name">${escapeHtml(item.desc)}</td>
+        <td>${escapeHtml(item.cat)}</td>
+        <td class="cell-num" style="color:${item.type === 'thu' ? 'var(--good)' : 'var(--crit)'}">
+          ${item.type === 'thu' ? '+' : '−'}${formatCurrency(item.amount)}
+        </td>
+      </tr>`,
+    )
+    .join('');
 }
 
 /** Vẽ lại toàn bộ trang Tổng quan. */
@@ -344,32 +383,34 @@ export function renderDashboard() {
   const lastMonth = store.months[store.months.length - 1];
   qs('#kpi-members').textContent = String(lastMonth?.members.length ?? 0);
 
-  const recent = [...store.transactions]
-    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
-    .slice(0, RECENT_TRANSACTION_COUNT);
-  qs('#recent-table').innerHTML = recent
-    .map(
-      (item) => `<tr>
-        <td>${formatDateLabel(item.date)}</td>
-        <td><span class="pill ${item.type === 'thu' ? 'pill--income' : 'pill--expense'}">${item.type === 'thu' ? 'Thu' : 'Chi'}</span></td>
-        <td class="cell-name">${escapeHtml(item.desc)}</td>
-        <td>${escapeHtml(item.cat)}</td>
-        <td class="cell-num" style="color:${item.type === 'thu' ? 'var(--good)' : 'var(--crit)'}">
-          ${item.type === 'thu' ? '+' : '−'}${formatCurrency(item.amount)}
-        </td>
-      </tr>`,
-    )
-    .join('');
+  renderRecentTable();
 
   renderRules();
   renderAddressPanel();
   renderQrPanel();
 }
 
-/** Gắn sự kiện cho các nút lưu chung của khối quy định và địa chỉ sân. */
+/** Gắn sự kiện cho các nút lưu chung của khối quy định, địa chỉ sân và hộp thoại QR. */
 export function initDashboardView() {
+  recentTableSort.bind();
   qs('#rules-export-toggle').addEventListener('click', handleSaveRules);
   qs('#rules-reset').addEventListener('click', handleResetRules);
   qs('#address-export-toggle').addEventListener('click', handleSaveAddress);
   qs('#address-reset').addEventListener('click', handleResetAddress);
+
+  const qrModal = qs('#qr-modal');
+  const closeQrModal = () => {
+    qrModal.hidden = true;
+  };
+  qs('#qr-link').addEventListener('click', (event) => {
+    event.preventDefault();
+    qrModal.hidden = false;
+  });
+  qs('#qr-modal-close').addEventListener('click', closeQrModal);
+  qrModal.addEventListener('click', (event) => {
+    if (event.target.id === 'qr-modal') closeQrModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !qrModal.hidden) closeQrModal();
+  });
 }

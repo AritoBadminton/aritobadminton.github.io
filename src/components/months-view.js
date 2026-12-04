@@ -42,6 +42,7 @@ import {
   setVisible,
 } from '../utils/dom.js';
 import { formatCurrency, formatMonthLabel, parseAmount } from '../utils/format.js';
+import { createTableSort } from '../utils/table-sort.js';
 
 /** Lớp CSS tô màu cho ô trạng thái. */
 const STATUS_CLASS = {
@@ -52,6 +53,20 @@ const STATUS_CLASS = {
 
 /** Tháng đang xem, giữ lại khi mở rộng danh sách tháng. */
 let lastMonthKey = '';
+
+const DUES_COMPARATORS = {
+  name: (a, b) => a.name.localeCompare(b.name, 'vi'),
+  amount: (a, b) => a.amount - b.amount,
+  status: (a, b) => (DUES_STATUS_LABELS[a.status] ?? '').localeCompare(DUES_STATUS_LABELS[b.status] ?? '', 'vi'),
+  note: (a, b) => (a.note ?? '').localeCompare(b.note ?? '', 'vi'),
+};
+
+const duesTableSort = createTableSort({
+  containerSelector: '#dues-thead',
+  defaultField: null,
+  defaultDirection: 1,
+  onChange: () => renderMonths(),
+});
 
 /* ---------- Xử lý sự kiện ---------- */
 
@@ -292,7 +307,8 @@ export function renderMonths() {
   // Từ khoá chỉ lọc danh sách hiển thị, các ô tổng hợp phía trên vẫn tính trên
   // toàn bộ thành viên của tháng — lọc tên không phải lọc số liệu.
   const keyword = qs('#month-keyword').value.trim().toLowerCase();
-  const shownRows = keyword ? rows.filter((row) => row.name.toLowerCase().includes(keyword)) : rows;
+  const filteredRows = keyword ? rows.filter((row) => row.name.toLowerCase().includes(keyword)) : rows;
+  const shownRows = duesTableSort.sortRows(filteredRows, DUES_COMPARATORS);
 
   /* Thanh báo tháng tự sinh / đã bổ sung */
   const addedCount = rows.filter((row) => row.isNewRow).length;
@@ -430,6 +446,7 @@ export function renderMonths() {
 
 /** Gắn sự kiện cho trang Đóng quỹ theo tháng. */
 export function initMonthsView() {
+  duesTableSort.bind();
   qs('#month-keyword').addEventListener('input', renderMonths);
   qs('#month-picker').addEventListener('change', handleMonthPickerChange);
   qs('#month-fill').addEventListener('click', handleFillMonth);

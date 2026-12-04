@@ -1,6 +1,6 @@
 {
   "name": "arito-badminton-fund",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Trang thống kê và quản lý thu chi quỹ câu lạc bộ cầu lông công ty Arito",
   "private": true,
   "type": "module",
