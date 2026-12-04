@@ -7,6 +7,8 @@
  * tác bấm trên trang và tự tắt nếu người dùng bật `prefers-reduced-motion`.
  */
 
+import { store } from '../state/store.js';
+
 function buildPlayerSvg({ jersey, accent, hair }) {
   return `
 <svg class="mascot-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -210,9 +212,19 @@ export function initBadmintonMascot() {
   bleacherRight.className = 'mascot-bleacher';
   bleacherRight.innerHTML = renderBleacherBench(SEATED_STYLES.slice(4, 8), 4);
 
-  const cheerBadge = document.createElement('div');
-  cheerBadge.className = 'mascot-cheer-badge';
-  cheerBadge.textContent = 'Cố lên!';
+  const cheerBadgeLeft = document.createElement('div');
+  cheerBadgeLeft.className = 'mascot-cheer-badge';
+  cheerBadgeLeft.textContent = 'Cố lên!';
+
+  const cheerBadgeRight = document.createElement('div');
+  cheerBadgeRight.className = 'mascot-cheer-badge';
+  cheerBadgeRight.textContent = 'Hay quá!';
+
+  const nameLeft = document.createElement('div');
+  nameLeft.className = 'mascot-player-name';
+
+  const nameRight = document.createElement('div');
+  nameRight.className = 'mascot-player-name mascot-player-name--right';
 
   const referee = document.createElement('div');
   referee.className = 'mascot-referee';
@@ -233,20 +245,42 @@ export function initBadmintonMascot() {
     crowdRight,
     referee,
     refBadge,
-    cheerBadge,
+    cheerBadgeLeft,
+    cheerBadgeRight,
     net,
     playerLeft,
     playerRight,
+    nameLeft,
+    nameRight,
     shuttle,
   );
   document.body.appendChild(stage);
 
-  const CHEERS = ['Cố lên!', 'Hay quá!', 'Đập cầu!', 'Nice!'];
+  const CHEERS = ['Cố lên!', 'Hay quá!', 'Đập cầu!', 'Nice!', 'Tuyệt vời!'];
   const FAULTS = ['Tuýt! Lỗi chạm lưới!', 'Tuýt! Ngoài sân!', 'Tuýt! Đánh hỏng!'];
-  let cheerTimer = 0;
+  let cheerLeftTimer = 0;
+  let cheerRightTimer = 0;
+  let nextAutoCheerAt = 1800;
   let faultPauseTimer = 0;
   let rallyCount = 0;
   let nextFaultAt = 5;
+  let namesPicked = false;
+
+  const pickTwoPlayerNames = () => {
+    const active = store.members.filter((m) => store.activeMembers[m.name]).map((m) => m.name);
+    const pool = active.length >= 2 ? active : store.members.map((m) => m.name);
+    if (pool.length < 2) return;
+
+    const firstIdx = Math.floor(Math.random() * pool.length);
+    let secondIdx = Math.floor(Math.random() * pool.length);
+    if (secondIdx === firstIdx) secondIdx = (firstIdx + 1) % pool.length;
+
+    nameLeft.textContent = pool[firstIdx];
+    nameRight.textContent = pool[secondIdx];
+    nameLeft.classList.add('is-visible');
+    nameRight.classList.add('is-visible');
+    namesPicked = true;
+  };
 
   // Tiến trình bay của quả cầu: 0 -> 1 là từ trái sang phải, sau đó đảo chiều.
   let flightT = 0;
@@ -257,11 +291,22 @@ export function initBadmintonMascot() {
   let elapsed = 0;
   let lastTime = performance.now();
 
+  const showCrowdCheer = (side) => {
+    const msg = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+    if (side === 'left') {
+      cheerBadgeLeft.textContent = msg;
+      cheerBadgeLeft.classList.add('is-visible');
+      cheerLeftTimer = 1400;
+    } else {
+      cheerBadgeRight.textContent = msg;
+      cheerBadgeRight.classList.add('is-visible');
+      cheerRightTimer = 1400;
+    }
+  };
+
   const smashFrom = (side) => {
     powerSmash = true;
-    cheerBadge.textContent = CHEERS[Math.floor(Math.random() * CHEERS.length)];
-    cheerBadge.classList.add('is-visible');
-    cheerTimer = 1100;
+    showCrowdCheer(side);
     if (side === 'left') {
       jumpLeft = 1;
       playerLeft.classList.add('is-smashing');
@@ -347,13 +392,28 @@ export function initBadmintonMascot() {
     const leftY = jumpLeft > 0 ? -Math.sin(jumpLeft * Math.PI) * 18 : 0;
     const rightY = jumpRight > 0 ? -Math.sin(jumpRight * Math.PI) * 18 : 0;
 
-    if (cheerTimer > 0) {
-      cheerTimer = Math.max(0, cheerTimer - dt);
-      if (cheerTimer === 0) cheerBadge.classList.remove('is-visible');
+    if (!namesPicked && store.members?.length >= 2) {
+      pickTwoPlayerNames();
+    }
+
+    if (elapsed >= nextAutoCheerAt) {
+      showCrowdCheer(Math.random() < 0.5 ? 'left' : 'right');
+      nextAutoCheerAt = elapsed + 2800 + Math.random() * 2400;
+    }
+
+    if (cheerLeftTimer > 0) {
+      cheerLeftTimer = Math.max(0, cheerLeftTimer - dt);
+      if (cheerLeftTimer === 0) cheerBadgeLeft.classList.remove('is-visible');
+    }
+    if (cheerRightTimer > 0) {
+      cheerRightTimer = Math.max(0, cheerRightTimer - dt);
+      if (cheerRightTimer === 0) cheerBadgeRight.classList.remove('is-visible');
     }
 
     playerLeft.style.transform = `translate3d(${leftBase.toFixed(1)}px, ${leftY.toFixed(1)}px, 0) scaleX(1)`;
     playerRight.style.transform = `translate3d(${rightBase.toFixed(1)}px, ${rightY.toFixed(1)}px, 0) scaleX(-1)`;
+    nameLeft.style.transform = `translate3d(${(leftBase + 29).toFixed(1)}px, ${(leftY - 60).toFixed(1)}px, 0) translateX(-50%)`;
+    nameRight.style.transform = `translate3d(${(rightBase + 29).toFixed(1)}px, ${(rightY - 60).toFixed(1)}px, 0) translateX(-50%)`;
     net.style.transform = `translate3d(${(centerX + 12).toFixed(1)}px, 0, 0)`;
 
     const leftCrowdX = Math.max(minX + 64, centerX - 195);
@@ -364,7 +424,8 @@ export function initBadmintonMascot() {
     bleacherRight.style.transform = `translate3d(${(rightCrowdX + 12).toFixed(1)}px, 0, 0)`;
     referee.style.transform = `translate3d(${(centerX - 18).toFixed(1)}px, 0, 0)`;
     refBadge.style.transform = `translate3d(${(centerX - 30).toFixed(1)}px, -72px, 0)`;
-    cheerBadge.style.transform = `translate3d(${(centerX - 6).toFixed(1)}px, -54px, 0)`;
+    cheerBadgeLeft.style.transform = `translate3d(${(leftCrowdX + 46).toFixed(1)}px, -82px, 0)`;
+    cheerBadgeRight.style.transform = `translate3d(${(rightCrowdX + 46).toFixed(1)}px, -82px, 0)`;
 
     // Toạ độ parabol của quả cầu bay qua lưới từ vợt VĐV trái sang vợt VĐV phải
     const startX = leftBase + 46;
