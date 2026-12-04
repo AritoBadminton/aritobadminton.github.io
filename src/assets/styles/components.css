@@ -1145,3 +1145,84 @@ td.cell-name {
 .contrast-reset:hover {
   color: var(--series-1);
 }
+
+/* ---------- Bảng chọn màu pastel ---------- */
+
+.palette-wrap {
+  position: relative;
+}
+
+.palette-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 50;
+  width: 244px;
+  padding: 14px;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow-hover);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.palette-popover[hidden] {
+  display: none;
+}
+
+.palette-popover__title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.palette-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 9px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.palette-option:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.palette-option[aria-pressed='true'] {
+  color: var(--text);
+  background: color-mix(in srgb, var(--series-1) 12%, var(--surface));
+  border-color: var(--series-1);
+}
+
+.palette-swatches {
+  display: flex;
+  gap: 4px;
+}
+
+.palette-swatch {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: 50%;
+}

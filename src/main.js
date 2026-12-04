@@ -13,6 +13,7 @@ import { initLedgerView, renderLedger, renderLedgerFilters } from './components/
 import { applyAuthState, initLoginModal, restoreAuthState } from './components/login-modal.js';
 import { initMembersView, renderMembers } from './components/members-view.js';
 import { initMonthsView, renderMonthPicker, renderMonths } from './components/months-view.js';
+import { initPaletteControl } from './components/palette-control.js';
 import { initPointerEffects } from './components/pointer-effects.js';
 import { renderPresenceBadge } from './components/presence-badge.js';
 import { initScrollTop } from './components/scroll-top.js';
@@ -132,6 +133,7 @@ function initSearchHotkey() {
 /** Khởi động ứng dụng. */
 async function bootstrap() {
   initThemeToggle();
+  initPaletteControl();
   initContrastControl();
   initTabNav();
   initDashboardView();

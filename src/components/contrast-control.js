@@ -75,6 +75,12 @@ export function initContrastControl() {
 
   trigger.addEventListener('click', (event) => {
     event.stopPropagation();
+    const palettePopover = qs('#palette-popover');
+    const paletteToggle = qs('#palette-toggle');
+    if (palettePopover && !palettePopover.hidden) {
+      palettePopover.hidden = true;
+      paletteToggle?.setAttribute('aria-expanded', 'false');
+    }
     setPopoverOpen(popover.hidden);
   });
 

@@ -111,6 +111,97 @@
   --shadow-hover: 0 4px 14px rgb(0 0 0 / 36%), 0 16px 34px rgb(0 0 0 / 30%);
 }
 
+/* ---------- Các bảng màu pastel tuỳ chọn ---------- */
+
+:root[data-palette='mint'] {
+  --bg: #f3faf7;
+  --surface-2: #e9f5f0;
+  --border-base: #d4ebe1;
+  --border-strong-base: #b4d9c9;
+  --series-1: #3b9b82;
+  --series-5: #78b89a;
+}
+
+:root[data-palette='ocean'] {
+  --bg: #f4f8fc;
+  --surface-2: #eaf1f9;
+  --border-base: #d6e3f2;
+  --border-strong-base: #b7cde6;
+  --series-1: #4b82c9;
+  --series-5: #72a7db;
+}
+
+:root[data-palette='peach'] {
+  --bg: #fcf7f4;
+  --surface-2: #f8eee8;
+  --border-base: #eedcd2;
+  --border-strong-base: #dec0b0;
+  --series-1: #d4765b;
+  --series-5: #e2a452;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-palette='mint']:not([data-theme='light']) {
+    --bg: #121d1a;
+    --surface: #1a2824;
+    --surface-2: #22332e;
+    --border-base: #2f4740;
+    --border-strong-base: #42635a;
+    --series-1: #6bd1b4;
+    --series-5: #8fdcc6;
+  }
+
+  :root[data-palette='ocean']:not([data-theme='light']) {
+    --bg: #121824;
+    --surface: #1a2232;
+    --surface-2: #232d42;
+    --border-base: #303e59;
+    --border-strong-base: #44577a;
+    --series-1: #7cb0f2;
+    --series-5: #99c4f7;
+  }
+
+  :root[data-palette='peach']:not([data-theme='light']) {
+    --bg: #201614;
+    --surface: #2b1f1c;
+    --surface-2: #362724;
+    --border-base: #4a3733;
+    --border-strong-base: #664c47;
+    --series-1: #f29b82;
+    --series-5: #f2c477;
+  }
+}
+
+:root[data-theme='dark'][data-palette='mint'] {
+  --bg: #121d1a;
+  --surface: #1a2824;
+  --surface-2: #22332e;
+  --border-base: #2f4740;
+  --border-strong-base: #42635a;
+  --series-1: #6bd1b4;
+  --series-5: #8fdcc6;
+}
+
+:root[data-theme='dark'][data-palette='ocean'] {
+  --bg: #121824;
+  --surface: #1a2232;
+  --surface-2: #232d42;
+  --border-base: #303e59;
+  --border-strong-base: #44577a;
+  --series-1: #7cb0f2;
+  --series-5: #99c4f7;
+}
+
+:root[data-theme='dark'][data-palette='peach'] {
+  --bg: #201614;
+  --surface: #2b1f1c;
+  --surface-2: #362724;
+  --border-base: #4a3733;
+  --border-strong-base: #664c47;
+  --series-1: #f29b82;
+  --series-5: #f2c477;
+}
+
 * {
   box-sizing: border-box;
 }

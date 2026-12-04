@@ -44,10 +44,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="src/assets/styles/base.css?v=34" />
-    <link rel="stylesheet" href="src/assets/styles/layout.css?v=34" />
-    <link rel="stylesheet" href="src/assets/styles/components.css?v=34" />
-    <link rel="stylesheet" href="src/assets/styles/features.css?v=34" />
+    <link rel="stylesheet" href="src/assets/styles/base.css?v=35" />
+    <link rel="stylesheet" href="src/assets/styles/layout.css?v=35" />
+    <link rel="stylesheet" href="src/assets/styles/components.css?v=35" />
+    <link rel="stylesheet" href="src/assets/styles/features.css?v=35" />
   </head>
 
   <body>
@@ -113,6 +113,62 @@
             >Đăng nhập</span
           >
         </button>
+        <div class="palette-wrap">
+          <button
+            class="btn--icon"
+            id="palette-toggle"
+            type="button"
+            title="Chọn bảng màu pastel"
+            aria-label="Chọn bảng màu pastel"
+            aria-expanded="false"
+            aria-controls="palette-popover"
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="8.5" cy="10.5" r="1.2" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="7.8" r="1.2" fill="currentColor" stroke="none" />
+              <circle cx="15.5" cy="10.5" r="1.2" fill="currentColor" stroke="none" />
+              <path d="M14.5 16.5c0-1.4 1.1-2.2 2.4-2.2 1.2 0 2.1.7 2.1 1.7 0 2.8-3 5-7 5" />
+            </svg>
+          </button>
+          <div class="palette-popover" id="palette-popover" role="region" aria-label="Chọn bảng màu pastel" hidden>
+            <p class="palette-popover__title">Bảng màu pastel</p>
+            <div class="palette-grid">
+              <button class="palette-option js-palette-option" data-palette="lavender" type="button" aria-pressed="true">
+                <span class="palette-swatches" aria-hidden="true">
+                  <span class="palette-swatch" style="background: #6e75d6"></span>
+                  <span class="palette-swatch" style="background: #d671a5"></span>
+                  <span class="palette-swatch" style="background: #faf7fc"></span>
+                </span>
+                Oải hương
+              </button>
+              <button class="palette-option js-palette-option" data-palette="mint" type="button" aria-pressed="false">
+                <span class="palette-swatches" aria-hidden="true">
+                  <span class="palette-swatch" style="background: #3b9b82"></span>
+                  <span class="palette-swatch" style="background: #78b89a"></span>
+                  <span class="palette-swatch" style="background: #f3faf7"></span>
+                </span>
+                Bạc hà
+              </button>
+              <button class="palette-option js-palette-option" data-palette="ocean" type="button" aria-pressed="false">
+                <span class="palette-swatches" aria-hidden="true">
+                  <span class="palette-swatch" style="background: #4b82c9"></span>
+                  <span class="palette-swatch" style="background: #72a7db"></span>
+                  <span class="palette-swatch" style="background: #f4f8fc"></span>
+                </span>
+                Xanh biển
+              </button>
+              <button class="palette-option js-palette-option" data-palette="peach" type="button" aria-pressed="false">
+                <span class="palette-swatches" aria-hidden="true">
+                  <span class="palette-swatch" style="background: #d4765b"></span>
+                  <span class="palette-swatch" style="background: #e2a452"></span>
+                  <span class="palette-swatch" style="background: #fcf7f4"></span>
+                </span>
+                Đào mật ong
+              </button>
+            </div>
+          </div>
+        </div>
         <div class="contrast-wrap">
           <button
             class="btn--icon"
@@ -789,6 +845,6 @@
       </svg>
     </button>
 
-    <script type="module" src="src/main.js?v=34"></script>
+    <script type="module" src="src/main.js?v=35"></script>
   </body>
 </html>
