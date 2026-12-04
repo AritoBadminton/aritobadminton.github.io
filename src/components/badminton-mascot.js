@@ -7,7 +7,12 @@
  * tác bấm trên trang và tự tắt nếu người dùng bật `prefers-reduced-motion`.
  */
 
+import { readRaw, writeRaw } from '../services/storage-service.js';
 import { store } from '../state/store.js';
+import { qs } from '../utils/dom.js';
+
+const MASCOT_STORAGE_KEY = 'arito-badminton-mascot';
+const WIN_SCORE = 4;
 
 function buildPlayerSvg({ jersey, accent, hair }) {
   return `
@@ -261,6 +266,9 @@ export function initBadmintonMascot() {
   const smashRing = document.createElement('div');
   smashRing.className = 'mascot-smash-ring';
 
+  const winBanner = document.createElement('div');
+  winBanner.className = 'mascot-win-banner';
+
   stage.append(
     bleacherLeft,
     bleacherRight,
@@ -268,6 +276,7 @@ export function initBadmintonMascot() {
     crowdRight,
     referee,
     scoreboard,
+    winBanner,
     refBadge,
     cheerBadgeLeft,
     cheerBadgeRight,
@@ -282,6 +291,10 @@ export function initBadmintonMascot() {
     shuttle,
   );
   document.body.appendChild(stage);
+
+  const toggleBtn = qs('#mascot-toggle');
+  let enabled = readRaw(MASCOT_STORAGE_KEY) !== 'off';
+  let rafId = 0;
 
   const CHEER_TEMPLATES = [
     (name) => `${name} cố lên!`,
@@ -317,6 +330,7 @@ export function initBadmintonMascot() {
   let quoteRightTimer = 0;
   let nextAutoCheerAt = 1800;
   let faultPauseTimer = 0;
+  let winPauseTimer = 0;
   let activeFault = null;
   let rallyCount = 0;
   let nextFaultAt = 5;
@@ -325,17 +339,50 @@ export function initBadmintonMascot() {
   let rightPlayerName = 'Đội Phải';
   let scoreLeft = 0;
   let scoreRight = 0;
+  const confettiList = [];
 
   const scoreLeftEl = scoreboard.querySelector('#mascot-score-left');
   const scoreRightEl = scoreboard.querySelector('#mascot-score-right');
 
-  const updateScoreboard = () => {
-    if (scoreLeft >= 11 || scoreRight >= 11) {
-      scoreLeft = 0;
-      scoreRight = 0;
+  const spawnConfettiBurst = (originX) => {
+    const palette = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)'];
+    for (let i = 0; i < 14; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'mascot-confetti';
+      piece.style.background = palette[i % palette.length];
+      stage.appendChild(piece);
+      const angle = -Math.PI * (0.15 + Math.random() * 0.7);
+      const speed = 0.09 + Math.random() * 0.14;
+      confettiList.push({
+        el: piece,
+        x: originX,
+        y: -52,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 0.45,
+        life: 1800,
+        maxLife: 1800,
+      });
     }
+  };
+
+  const updateScoreboard = (centerX) => {
     scoreLeftEl.textContent = String(scoreLeft);
     scoreRightEl.textContent = String(scoreRight);
+
+    if (scoreLeft >= WIN_SCORE || scoreRight >= WIN_SCORE) {
+      const winner = scoreLeft >= WIN_SCORE ? leftPlayerName : rightPlayerName;
+      winBanner.textContent = `${winner} thắng ${scoreLeft}–${scoreRight}!`;
+      winBanner.classList.add('is-visible');
+      stage.classList.add('is-celebrating');
+      winPauseTimer = 2600;
+      faultPauseTimer = 0;
+      referee.classList.remove('is-whistling');
+      refBadge.classList.remove('is-visible');
+      spawnConfettiBurst(centerX);
+      showCrowdCheer(scoreLeft >= WIN_SCORE ? 'left' : 'right');
+    }
   };
 
   const pickTwoPlayerNames = () => {
@@ -443,6 +490,10 @@ export function initBadmintonMascot() {
   playerRight.addEventListener('click', () => smashFrom('right'));
 
   const tick = (now) => {
+    if (!enabled) {
+      rafId = 0;
+      return;
+    }
     const dt = Math.min(50, now - lastTime);
     lastTime = now;
     elapsed += dt;
@@ -456,7 +507,19 @@ export function initBadmintonMascot() {
     const leftBase = centerX - halfCourt * 0.58 + Math.sin(elapsed * 0.0022) * Math.min(26, halfCourt * 0.22);
     const rightBase = centerX + halfCourt * 0.58 - Math.sin(elapsed * 0.0022 + 1.1) * Math.min(26, halfCourt * 0.22);
 
-    if (faultPauseTimer > 0) {
+    if (winPauseTimer > 0) {
+      winPauseTimer = Math.max(0, winPauseTimer - dt);
+      if (winPauseTimer === 0) {
+        scoreLeft = 0;
+        scoreRight = 0;
+        scoreLeftEl.textContent = '0';
+        scoreRightEl.textContent = '0';
+        winBanner.classList.remove('is-visible');
+        stage.classList.remove('is-celebrating');
+        activeFault = null;
+        pickNextShot(false);
+      }
+    } else if (faultPauseTimer > 0) {
       faultPauseTimer = Math.max(0, faultPauseTimer - dt);
       if (faultPauseTimer === 0) {
         activeFault = null;
@@ -471,6 +534,22 @@ export function initBadmintonMascot() {
     if (smashRingTimer > 0) {
       smashRingTimer = Math.max(0, smashRingTimer - dt);
       if (smashRingTimer === 0) smashRing.classList.remove('is-active');
+    }
+
+    for (let i = confettiList.length - 1; i >= 0; i--) {
+      const p = confettiList[i];
+      p.life -= dt;
+      if (p.life <= 0) {
+        p.el.remove();
+        confettiList.splice(i, 1);
+        continue;
+      }
+      p.vy += 0.00024 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vrot * dt;
+      p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
+      p.el.style.opacity = (p.life / p.maxLife).toFixed(2);
     }
 
     const triggerFault = (side) => {
@@ -492,10 +571,10 @@ export function initBadmintonMascot() {
         scoreLeft += 1;
         playerRight.classList.add('is-smashing');
       }
-      updateScoreboard();
+      updateScoreboard(centerX);
     };
 
-    if (faultPauseTimer === 0 && flightT >= 1) {
+    if (winPauseTimer === 0 && faultPauseTimer === 0 && flightT >= 1) {
       flightT = 1;
       flightDir = -1;
       rallyCount += 1;
@@ -508,7 +587,7 @@ export function initBadmintonMascot() {
         playerRight.classList.add('is-smashing');
         if (highSmash || Math.random() < 0.35) showPlayerQuote('right');
       }
-    } else if (faultPauseTimer === 0 && flightT <= 0) {
+    } else if (winPauseTimer === 0 && faultPauseTimer === 0 && flightT <= 0) {
       flightT = 0;
       flightDir = 1;
       rallyCount += 1;
@@ -577,6 +656,7 @@ export function initBadmintonMascot() {
     bleacherRight.style.transform = `translate3d(${(rightCrowdX + 24).toFixed(1)}px, 0, 0)`;
     referee.style.transform = `translate3d(${(centerX - 18).toFixed(1)}px, 0, 0)`;
     scoreboard.style.transform = `translate3d(${(centerX + 4).toFixed(1)}px, -68px, 0) translateX(-50%)`;
+    winBanner.style.transform = `translate3d(${(centerX + 4).toFixed(1)}px, -96px, 0) translateX(-50%)`;
     refBadge.style.transform = `translate3d(${(centerX - 30).toFixed(1)}px, -94px, 0)`;
     cheerBadgeLeft.style.transform = `translate3d(${(leftCrowdX + 86).toFixed(1)}px, -82px, 0)`;
     cheerBadgeRight.style.transform = `translate3d(${(rightCrowdX + 86).toFixed(1)}px, -82px, 0)`;
@@ -611,8 +691,20 @@ export function initBadmintonMascot() {
 
     shuttle.style.transform = `translate3d(${shuttleX.toFixed(1)}px, ${shuttleY.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
 
-    window.requestAnimationFrame(tick);
+    rafId = window.requestAnimationFrame(tick);
   };
 
-  window.requestAnimationFrame(tick);
+  const applyEnabledState = (nextEnabled) => {
+    enabled = nextEnabled;
+    stage.hidden = !enabled;
+    toggleBtn?.setAttribute('aria-pressed', String(enabled));
+    writeRaw(MASCOT_STORAGE_KEY, enabled ? 'on' : 'off');
+    if (enabled && !rafId) {
+      lastTime = performance.now();
+      rafId = window.requestAnimationFrame(tick);
+    }
+  };
+
+  toggleBtn?.addEventListener('click', () => applyEnabledState(!enabled));
+  applyEnabledState(enabled);
 }

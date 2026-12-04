@@ -1544,6 +1544,55 @@ td.cell-name {
   will-change: transform, opacity;
 }
 
+.ui-dock .btn--icon[aria-pressed='true'] {
+  color: var(--series-1);
+  background: color-mix(in srgb, var(--series-1) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--series-1) 36%, var(--border));
+}
+
+.mascot-stage[hidden] {
+  display: none;
+}
+
+.mascot-stage.is-celebrating .mascot-spectator-body {
+  animation-duration: 0.28s;
+}
+
+.mascot-win-banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  padding: 4px 12px;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(135deg, var(--series-1), var(--series-5));
+  border-radius: 999px;
+  box-shadow: var(--shadow-hover);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+.mascot-win-banner.is-visible {
+  opacity: 1;
+}
+
+.mascot-confetti {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 6;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
 .mascot-smash-ring.is-active {
   animation: mascot-smash-shockwave 0.36s ease-out forwards;
 }
