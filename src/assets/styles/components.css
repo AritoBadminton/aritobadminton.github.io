@@ -1502,8 +1502,9 @@ td.cell-name {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 18px;
+  width: 36px;
   height: 18px;
+  margin-left: -18px;
   pointer-events: none;
   will-change: transform;
 }
@@ -1512,6 +1513,43 @@ td.cell-name {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.mascot-wind-lines {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.mascot-flying-shuttle.is-whooshing .mascot-wind-lines {
+  opacity: 1;
+}
+
+.mascot-smash-ring {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--series-5);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.mascot-smash-ring.is-active {
+  animation: mascot-smash-shockwave 0.36s ease-out forwards;
+}
+
+@keyframes mascot-smash-shockwave {
+  0% {
+    opacity: 0.9;
+    scale: 0.4;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.9;
+  }
 }
 
 .mascot-runner {

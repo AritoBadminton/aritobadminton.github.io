@@ -48,9 +48,14 @@ const NET_SVG = `
 </svg>`;
 
 const SHUTTLE_SVG = `
-<svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
-  <path d="M4 9l8-4.5v9z" fill="#ffffff" stroke="var(--series-1)" stroke-width="1.2" stroke-linejoin="round" />
-  <circle cx="13.5" cy="9" r="2.6" fill="var(--series-2)" />
+<svg viewBox="0 0 36 18" fill="none" aria-hidden="true">
+  <g class="mascot-wind-lines">
+    <line x1="0" y1="5" x2="14" y2="5" stroke="var(--series-1)" stroke-width="1.6" stroke-linecap="round" />
+    <line x1="2" y1="9" x2="16" y2="9" stroke="var(--series-5)" stroke-width="2" stroke-linecap="round" />
+    <line x1="0" y1="13" x2="14" y2="13" stroke="var(--series-3)" stroke-width="1.6" stroke-linecap="round" />
+  </g>
+  <path d="M22 9l8-4.5v9z" fill="#ffffff" stroke="var(--series-1)" stroke-width="1.2" stroke-linejoin="round" />
+  <circle cx="31.5" cy="9" r="2.6" fill="var(--series-2)" />
 </svg>`;
 
 function buildSpectatorSvg({ shirt, hat, flag }) {
@@ -253,6 +258,9 @@ export function initBadmintonMascot() {
   shuttle.className = 'mascot-flying-shuttle';
   shuttle.innerHTML = SHUTTLE_SVG;
 
+  const smashRing = document.createElement('div');
+  smashRing.className = 'mascot-smash-ring';
+
   stage.append(
     bleacherLeft,
     bleacherRight,
@@ -270,6 +278,7 @@ export function initBadmintonMascot() {
     nameRight,
     quoteLeft,
     quoteRight,
+    smashRing,
     shuttle,
   );
   document.body.appendChild(stage);
@@ -351,10 +360,45 @@ export function initBadmintonMascot() {
   let flightT = 0;
   let flightDir = 1;
   let powerSmash = false;
+  let currentArc = 38;
+  let currentSpeed = 0.0007;
+  let wasHighLob = false;
+  let smashRingTimer = 0;
   let jumpLeft = 0;
   let jumpRight = 0;
   let elapsed = 0;
   let lastTime = performance.now();
+
+  const pickNextShot = (forceSmash = false) => {
+    if (forceSmash || wasHighLob) {
+      powerSmash = true;
+      wasHighLob = false;
+      currentArc = 20;
+      currentSpeed = 0.00128;
+      shuttle.classList.add('is-whooshing');
+      smashRingTimer = 360;
+      smashRing.classList.add('is-active');
+      return;
+    }
+
+    powerSmash = false;
+    shuttle.classList.remove('is-whooshing');
+    const roll = Math.random();
+    if (roll < 0.34) {
+      // Lốp cầu cao gấp đôi để pha sau nhảy đập xé gió
+      wasHighLob = true;
+      currentArc = 72 + Math.random() * 16;
+      currentSpeed = 0.00054;
+    } else if (roll < 0.68) {
+      // Đánh cầu thấp sát lưới
+      currentArc = 14 + Math.random() * 8;
+      currentSpeed = 0.00086;
+    } else {
+      // Phông cầu trung bình
+      currentArc = 32 + Math.random() * 12;
+      currentSpeed = 0.0007;
+    }
+  };
 
   const showCrowdCheer = (side) => {
     const buildCheer = CHEER_TEMPLATES[Math.floor(Math.random() * CHEER_TEMPLATES.length)];
@@ -383,14 +427,14 @@ export function initBadmintonMascot() {
   };
 
   const smashFrom = (side) => {
-    powerSmash = true;
+    pickNextShot(true);
     showCrowdCheer(side);
     showPlayerQuote(side);
     if (side === 'left') {
-      jumpLeft = 1;
+      jumpLeft = 1.15;
       playerLeft.classList.add('is-smashing');
     } else {
-      jumpRight = 1;
+      jumpRight = 1.15;
       playerRight.classList.add('is-smashing');
     }
   };
@@ -412,16 +456,21 @@ export function initBadmintonMascot() {
     const leftBase = centerX - halfCourt * 0.58 + Math.sin(elapsed * 0.0022) * Math.min(26, halfCourt * 0.22);
     const rightBase = centerX + halfCourt * 0.58 - Math.sin(elapsed * 0.0022 + 1.1) * Math.min(26, halfCourt * 0.22);
 
-    const speed = powerSmash ? 0.00115 : 0.00072;
     if (faultPauseTimer > 0) {
       faultPauseTimer = Math.max(0, faultPauseTimer - dt);
       if (faultPauseTimer === 0) {
         activeFault = null;
         referee.classList.remove('is-whistling');
         refBadge.classList.remove('is-visible');
+        pickNextShot(false);
       }
     } else {
-      flightT += flightDir * dt * speed;
+      flightT += flightDir * dt * currentSpeed;
+    }
+
+    if (smashRingTimer > 0) {
+      smashRingTimer = Math.max(0, smashRingTimer - dt);
+      if (smashRingTimer === 0) smashRing.classList.remove('is-active');
     }
 
     const triggerFault = (side) => {
@@ -429,6 +478,8 @@ export function initBadmintonMascot() {
       nextFaultAt = 4 + Math.floor(Math.random() * 4);
       faultPauseTimer = 1450;
       powerSmash = false;
+      wasHighLob = false;
+      shuttle.classList.remove('is-whooshing');
       const chosen = FAULT_TYPES[Math.floor(Math.random() * FAULT_TYPES.length)];
       activeFault = { key: chosen.key, side };
       referee.classList.add('is-whistling');
@@ -447,26 +498,28 @@ export function initBadmintonMascot() {
     if (faultPauseTimer === 0 && flightT >= 1) {
       flightT = 1;
       flightDir = -1;
-      powerSmash = false;
       rallyCount += 1;
       if (rallyCount >= nextFaultAt) {
         triggerFault('right');
       } else {
-        jumpRight = 1;
+        const highSmash = wasHighLob;
+        pickNextShot(false);
+        jumpRight = highSmash ? 1.2 : 1;
         playerRight.classList.add('is-smashing');
-        if (Math.random() < 0.35) showPlayerQuote('right');
+        if (highSmash || Math.random() < 0.35) showPlayerQuote('right');
       }
     } else if (faultPauseTimer === 0 && flightT <= 0) {
       flightT = 0;
       flightDir = 1;
-      powerSmash = false;
       rallyCount += 1;
       if (rallyCount >= nextFaultAt) {
         triggerFault('left');
       } else {
-        jumpLeft = 1;
+        const highSmash = wasHighLob;
+        pickNextShot(false);
+        jumpLeft = highSmash ? 1.2 : 1;
         playerLeft.classList.add('is-smashing');
-        if (Math.random() < 0.35) showPlayerQuote('left');
+        if (highSmash || Math.random() < 0.35) showPlayerQuote('left');
       }
     }
 
@@ -528,13 +581,17 @@ export function initBadmintonMascot() {
     cheerBadgeLeft.style.transform = `translate3d(${(leftCrowdX + 86).toFixed(1)}px, -82px, 0)`;
     cheerBadgeRight.style.transform = `translate3d(${(rightCrowdX + 86).toFixed(1)}px, -82px, 0)`;
 
-    // Toạ độ quả cầu: bình thường bay parabol qua lưới; khi phạm lỗi thì rơi đúng vị trí lỗi.
+    // Toạ độ quả cầu: bình thường bay parabol linh hoạt qua lưới; khi phạm lỗi thì rơi đúng vị trí lỗi.
     const startX = leftBase + 46;
     const endX = rightBase + 10;
     let shuttleX = startX + (endX - startX) * flightT;
-    const arcHeight = powerSmash ? 44 : 36;
-    let shuttleY = -28 - Math.sin(flightT * Math.PI) * arcHeight;
+    let shuttleY = -28 - Math.sin(flightT * Math.PI) * currentArc;
     let angle = flightDir === 1 ? -18 + flightT * 42 : 198 - (1 - flightT) * 42;
+
+    if (powerSmash && faultPauseTimer === 0) {
+      const ringX = flightDir === 1 ? startX : endX;
+      smashRing.style.transform = `translate3d(${ringX.toFixed(1)}px, -48px, 0) translate(-50%, -50%)`;
+    }
 
     if (faultPauseTimer > 0 && activeFault) {
       if (activeFault.key === 'net') {
