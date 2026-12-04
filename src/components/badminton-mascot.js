@@ -51,6 +51,74 @@ const SHUTTLE_SVG = `
   <circle cx="13.5" cy="9" r="2.6" fill="var(--series-2)" />
 </svg>`;
 
+function buildSpectatorSvg({ shirt, hat, flag }) {
+  return `
+<svg class="mascot-spectator-svg" viewBox="0 0 40 44" fill="none" aria-hidden="true">
+  <ellipse cx="20" cy="41" rx="10" ry="2.5" fill="rgb(0 0 0 / 10%)" />
+  <g class="mascot-spectator-body">
+    <rect x="13" y="24" width="14" height="14" rx="5" fill="${shirt}" />
+    <circle cx="20" cy="16" r="6.5" fill="#ffe1cf" />
+    <path d="M13.8 14.5c1.3-3.6 11-3.6 12.4 0" fill="${hat}" />
+    <circle cx="18" cy="16.5" r="1" fill="#27233a" />
+    <circle cx="22" cy="16.5" r="1" fill="#27233a" />
+    <path d="M18.3 19c1 .9 2.4.9 3.4 0" stroke="#d95f76" stroke-width="1.2" stroke-linecap="round" />
+    <!-- Tay vẫy cờ cổ vũ -->
+    <g class="mascot-spectator-arm">
+      <path d="M26 26l6-8" stroke="#ffe1cf" stroke-width="2.8" stroke-linecap="round" />
+      <line x1="32" y1="18" x2="34" y2="7" stroke="var(--text-3)" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M34 7l6 3-6 3z" fill="${flag}" />
+    </g>
+    <path d="M14 26l-5-6" stroke="#ffe1cf" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+</svg>`;
+}
+
+function buildSeatedSpectatorSvg({ shirt, hair, pom }) {
+  return `
+<svg class="mascot-spectator-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+  <g class="mascot-spectator-body">
+    <!-- Thân & chân ngồi trên băng ghế -->
+    <rect x="11" y="19" width="14" height="10" rx="4.5" fill="${shirt}" />
+    <path d="M14 29v5M22 29v5" stroke="#27233a" stroke-width="3" stroke-linecap="round" />
+    <!-- Đầu -->
+    <circle cx="18" cy="12" r="5.8" fill="#ffe1cf" />
+    <path d="M12.4 10.8c1.2-3.2 10-3.2 11.2 0" fill="${hair}" />
+    <circle cx="16.2" cy="12.5" r="0.9" fill="#27233a" />
+    <circle cx="19.8" cy="12.5" r="0.9" fill="#27233a" />
+    <!-- Hai tay vung cổ vũ -->
+    <g class="mascot-spectator-arm">
+      <path d="M11 21l-5-6" stroke="#ffe1cf" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="5.5" cy="14" r="2.6" fill="${pom}" />
+      <path d="M25 21l5-6" stroke="#ffe1cf" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="30.5" cy="14" r="2.6" fill="${pom}" />
+    </g>
+  </g>
+</svg>`;
+}
+
+const REFEREE_SVG = `
+<svg class="mascot-referee-svg" viewBox="0 0 44 68" fill="none" aria-hidden="true">
+  <!-- Ghế trọng tài cao -->
+  <path d="M13 38L9 66M31 38L35 66M11 52h22M12 45h20" stroke="var(--text-3)" stroke-width="2" stroke-linecap="round" />
+  <rect x="12" y="34" width="20" height="4.5" rx="2" fill="var(--series-1)" />
+  <rect x="13" y="21" width="18" height="14" rx="2" fill="none" stroke="var(--text-3)" stroke-width="1.8" />
+  <!-- Trọng tài -->
+  <g class="mascot-referee-body">
+    <rect x="15" y="21" width="14" height="13" rx="4" fill="#27233a" />
+    <path d="M18 22h8" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" />
+    <circle cx="22" cy="14" r="6" fill="#ffe1cf" />
+    <path d="M15.5 12c1.5-3.5 11.5-3.5 13 0H15.5z" fill="var(--series-1)" />
+    <path d="M26 12h5" stroke="var(--series-1)" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="20.5" cy="14.5" r="0.9" fill="#27233a" />
+    <circle cx="24" cy="14.5" r="0.9" fill="#27233a" />
+    <!-- Tay thổi còi / giơ thẻ phạt -->
+    <g class="mascot-referee-arm">
+      <path d="M28 24l6-7" stroke="#ffe1cf" stroke-width="2.6" stroke-linecap="round" />
+      <rect class="mascot-referee-card" x="32" y="10" width="6" height="8" rx="1.2" fill="var(--crit)" />
+    </g>
+  </g>
+</svg>`;
+
 /** Khởi tạo 2 vận động viên cầu lông đánh cầu qua lại trên lưới ở cạnh dưới trang. */
 export function initBadmintonMascot() {
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
@@ -83,12 +151,102 @@ export function initBadmintonMascot() {
     hair: '#43385c',
   });
 
+  const SPECTATOR_STYLES = [
+    { shirt: 'var(--series-5)', hat: '#3d3357', flag: 'var(--series-1)' },
+    { shirt: 'var(--series-4)', hat: '#27233a', flag: 'var(--series-3)' },
+    { shirt: 'var(--series-2)', hat: '#4a3f66', flag: 'var(--series-5)' },
+    { shirt: 'var(--series-1)', hat: '#2f2944', flag: 'var(--series-4)' },
+    { shirt: 'var(--series-3)', hat: '#3b3252', flag: 'var(--series-2)' },
+    { shirt: 'var(--series-2)', hat: '#27233a', flag: 'var(--series-1)' },
+    { shirt: 'var(--series-5)', hat: '#43385c', flag: 'var(--series-3)' },
+    { shirt: 'var(--series-1)', hat: '#3d3357', flag: 'var(--series-4)' },
+    { shirt: 'var(--series-3)', hat: '#2f2944', flag: 'var(--series-5)' },
+    { shirt: 'var(--series-4)', hat: '#4a3f66', flag: 'var(--series-2)' },
+  ];
+
+  const renderCrowdGroup = (list, offset) =>
+    list
+      .map(
+        (spec, idx) =>
+          `<div class="mascot-spectator mascot-spectator--${offset + idx + 1}">${buildSpectatorSvg(spec)}</div>`,
+      )
+      .join('');
+
+  const crowdLeft = document.createElement('div');
+  crowdLeft.className = 'mascot-crowd';
+  crowdLeft.innerHTML = renderCrowdGroup(SPECTATOR_STYLES.slice(0, 5), 0);
+
+  const crowdRight = document.createElement('div');
+  crowdRight.className = 'mascot-crowd';
+  crowdRight.innerHTML = renderCrowdGroup(SPECTATOR_STYLES.slice(5, 10), 5);
+
+  const renderBleacherBench = (list, offset) => `
+    <div class="mascot-bench-seats">
+      ${list
+        .map(
+          (spec, idx) =>
+            `<div class="mascot-seated mascot-spectator--${offset + idx + 1}">${buildSeatedSpectatorSvg(spec)}</div>`,
+        )
+        .join('')}
+    </div>
+    <div class="mascot-bench-plank"></div>`;
+
+  const SEATED_STYLES = [
+    { shirt: 'var(--series-1)', hair: '#27233a', pom: 'var(--series-5)' },
+    { shirt: 'var(--series-3)', hair: '#43385c', pom: 'var(--series-4)' },
+    { shirt: 'var(--series-5)', hair: '#2f2944', pom: 'var(--series-1)' },
+    { shirt: 'var(--series-4)', hair: '#3d3357', pom: 'var(--series-2)' },
+    { shirt: 'var(--series-2)', hair: '#27233a', pom: 'var(--series-3)' },
+    { shirt: 'var(--series-4)', hair: '#4a3f66', pom: 'var(--series-1)' },
+    { shirt: 'var(--series-1)', hair: '#2f2944', pom: 'var(--series-3)' },
+    { shirt: 'var(--series-3)', hair: '#3d3357', pom: 'var(--series-5)' },
+  ];
+
+  const bleacherLeft = document.createElement('div');
+  bleacherLeft.className = 'mascot-bleacher';
+  bleacherLeft.innerHTML = renderBleacherBench(SEATED_STYLES.slice(0, 4), 0);
+
+  const bleacherRight = document.createElement('div');
+  bleacherRight.className = 'mascot-bleacher';
+  bleacherRight.innerHTML = renderBleacherBench(SEATED_STYLES.slice(4, 8), 4);
+
+  const cheerBadge = document.createElement('div');
+  cheerBadge.className = 'mascot-cheer-badge';
+  cheerBadge.textContent = 'Cố lên!';
+
+  const referee = document.createElement('div');
+  referee.className = 'mascot-referee';
+  referee.innerHTML = REFEREE_SVG;
+
+  const refBadge = document.createElement('div');
+  refBadge.className = 'mascot-ref-badge';
+  refBadge.textContent = 'Tuýt! Lỗi!';
+
   const shuttle = document.createElement('div');
   shuttle.className = 'mascot-flying-shuttle';
   shuttle.innerHTML = SHUTTLE_SVG;
 
-  stage.append(net, playerLeft, playerRight, shuttle);
+  stage.append(
+    bleacherLeft,
+    bleacherRight,
+    crowdLeft,
+    crowdRight,
+    referee,
+    refBadge,
+    cheerBadge,
+    net,
+    playerLeft,
+    playerRight,
+    shuttle,
+  );
   document.body.appendChild(stage);
+
+  const CHEERS = ['Cố lên!', 'Hay quá!', 'Đập cầu!', 'Nice!'];
+  const FAULTS = ['Tuýt! Lỗi chạm lưới!', 'Tuýt! Ngoài sân!', 'Tuýt! Đánh hỏng!'];
+  let cheerTimer = 0;
+  let faultPauseTimer = 0;
+  let rallyCount = 0;
+  let nextFaultAt = 5;
 
   // Tiến trình bay của quả cầu: 0 -> 1 là từ trái sang phải, sau đó đảo chiều.
   let flightT = 0;
@@ -101,6 +259,9 @@ export function initBadmintonMascot() {
 
   const smashFrom = (side) => {
     powerSmash = true;
+    cheerBadge.textContent = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+    cheerBadge.classList.add('is-visible');
+    cheerTimer = 1100;
     if (side === 'left') {
       jumpLeft = 1;
       playerLeft.classList.add('is-smashing');
@@ -128,20 +289,50 @@ export function initBadmintonMascot() {
     const rightBase = centerX + halfCourt * 0.58 - Math.sin(elapsed * 0.0022 + 1.1) * Math.min(26, halfCourt * 0.22);
 
     const speed = powerSmash ? 0.00115 : 0.00072;
-    flightT += flightDir * dt * speed;
+    if (faultPauseTimer > 0) {
+      faultPauseTimer = Math.max(0, faultPauseTimer - dt);
+      if (faultPauseTimer === 0) {
+        referee.classList.remove('is-whistling');
+        refBadge.classList.remove('is-visible');
+      }
+    } else {
+      flightT += flightDir * dt * speed;
+    }
 
-    if (flightT >= 1) {
+    const triggerFault = (side) => {
+      rallyCount = 0;
+      nextFaultAt = 4 + Math.floor(Math.random() * 4);
+      faultPauseTimer = 1450;
+      powerSmash = false;
+      referee.classList.add('is-whistling');
+      refBadge.textContent = FAULTS[Math.floor(Math.random() * FAULTS.length)];
+      refBadge.classList.add('is-visible');
+      if (side === 'left') playerLeft.classList.add('is-smashing');
+      else playerRight.classList.add('is-smashing');
+    };
+
+    if (faultPauseTimer === 0 && flightT >= 1) {
       flightT = 1;
       flightDir = -1;
       powerSmash = false;
-      jumpRight = 1;
-      playerRight.classList.add('is-smashing');
-    } else if (flightT <= 0) {
+      rallyCount += 1;
+      if (rallyCount >= nextFaultAt) {
+        triggerFault('right');
+      } else {
+        jumpRight = 1;
+        playerRight.classList.add('is-smashing');
+      }
+    } else if (faultPauseTimer === 0 && flightT <= 0) {
       flightT = 0;
       flightDir = 1;
       powerSmash = false;
-      jumpLeft = 1;
-      playerLeft.classList.add('is-smashing');
+      rallyCount += 1;
+      if (rallyCount >= nextFaultAt) {
+        triggerFault('left');
+      } else {
+        jumpLeft = 1;
+        playerLeft.classList.add('is-smashing');
+      }
     }
 
     if (jumpLeft > 0) {
@@ -156,16 +347,31 @@ export function initBadmintonMascot() {
     const leftY = jumpLeft > 0 ? -Math.sin(jumpLeft * Math.PI) * 18 : 0;
     const rightY = jumpRight > 0 ? -Math.sin(jumpRight * Math.PI) * 18 : 0;
 
+    if (cheerTimer > 0) {
+      cheerTimer = Math.max(0, cheerTimer - dt);
+      if (cheerTimer === 0) cheerBadge.classList.remove('is-visible');
+    }
+
     playerLeft.style.transform = `translate3d(${leftBase.toFixed(1)}px, ${leftY.toFixed(1)}px, 0) scaleX(1)`;
     playerRight.style.transform = `translate3d(${rightBase.toFixed(1)}px, ${rightY.toFixed(1)}px, 0) scaleX(-1)`;
     net.style.transform = `translate3d(${(centerX + 12).toFixed(1)}px, 0, 0)`;
+
+    const leftCrowdX = Math.max(minX + 64, centerX - 195);
+    const rightCrowdX = Math.min(maxX - 185, centerX + 58);
+    crowdLeft.style.transform = `translate3d(${leftCrowdX.toFixed(1)}px, 0, 0)`;
+    crowdRight.style.transform = `translate3d(${rightCrowdX.toFixed(1)}px, 0, 0)`;
+    bleacherLeft.style.transform = `translate3d(${(leftCrowdX + 12).toFixed(1)}px, 0, 0)`;
+    bleacherRight.style.transform = `translate3d(${(rightCrowdX + 12).toFixed(1)}px, 0, 0)`;
+    referee.style.transform = `translate3d(${(centerX - 18).toFixed(1)}px, 0, 0)`;
+    refBadge.style.transform = `translate3d(${(centerX - 30).toFixed(1)}px, -72px, 0)`;
+    cheerBadge.style.transform = `translate3d(${(centerX - 6).toFixed(1)}px, -54px, 0)`;
 
     // Toạ độ parabol của quả cầu bay qua lưới từ vợt VĐV trái sang vợt VĐV phải
     const startX = leftBase + 46;
     const endX = rightBase + 10;
     const shuttleX = startX + (endX - startX) * flightT;
     const arcHeight = powerSmash ? 44 : 36;
-    const shuttleY = -28 - Math.sin(flightT * Math.PI) * arcHeight;
+    const shuttleY = faultPauseTimer > 0 ? -6 : -28 - Math.sin(flightT * Math.PI) * arcHeight;
     const angle = flightDir === 1 ? -18 + flightT * 42 : 198 - (1 - flightT) * 42;
 
     shuttle.style.transform = `translate3d(${shuttleX.toFixed(1)}px, ${shuttleY.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
