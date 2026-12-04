@@ -16,6 +16,7 @@ import { initMonthsView, renderMonthPicker, renderMonths } from './components/mo
 import { initPaletteControl } from './components/palette-control.js';
 import { initPointerEffects } from './components/pointer-effects.js';
 import { renderPresenceBadge } from './components/presence-badge.js';
+import { initReportsView, renderReports } from './components/reports-view.js';
 import { initScrollTop } from './components/scroll-top.js';
 import { initTabNav } from './components/tab-nav.js';
 import { initThemeToggle } from './components/theme-toggle.js';
@@ -46,6 +47,7 @@ function registerRenderers() {
   registerRenderer('members', renderMembers);
   registerRenderer('months', renderMonthsWithPicker);
   registerRenderer('categories', renderCategoryGrid);
+  registerRenderer('reports', renderReports);
   registerRenderer('presence', renderPresenceBadge);
 }
 
@@ -141,6 +143,7 @@ async function bootstrap() {
   initLedgerView();
   initMembersView();
   initMonthsView();
+  initReportsView();
   initCategoryView();
   initHealthQuote();
   initPointerEffects();

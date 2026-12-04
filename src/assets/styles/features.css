@@ -656,3 +656,196 @@ body.is-live .local-only {
 body:not(.is-live) .live-only {
   display: none !important;
 }
+
+/* ---------- Báo cáo & Biểu đồ ---------- */
+
+.report-chart-wrap {
+  position: relative;
+  min-height: 220px;
+}
+
+.report-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.report-axis-text {
+  font-size: 11px;
+  fill: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.report-chart-wrap [data-tip] {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.report-chart-wrap [data-tip]:hover {
+  opacity: 0.78;
+}
+
+.report-tooltip {
+  position: absolute;
+  z-index: 15;
+  max-width: 280px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.report-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.report-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.report-donut-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.report-donut-svg {
+  display: block;
+  width: 240px;
+  height: 240px;
+  margin: 0 auto;
+}
+
+.report-donut-total-label {
+  font-size: 12px;
+  fill: var(--text-3);
+}
+
+.report-donut-total-val {
+  font-size: 20px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.report-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-breakdown__row {
+  display: grid;
+  grid-template-columns: 180px 1fr 155px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.report-breakdown__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 550;
+  color: var(--text);
+}
+
+.report-breakdown__label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.report-breakdown__bar {
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.report-breakdown__bar span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+}
+
+.report-breakdown__val {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-hbar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-hbar-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 145px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.report-hbar-name {
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.report-hbar-track {
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.report-hbar-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--series-1), var(--series-3));
+  border-radius: 99px;
+}
+
+.report-hbar-val {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .report-donut-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .report-breakdown__row,
+  .report-hbar-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .report-breakdown__bar,
+  .report-hbar-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}

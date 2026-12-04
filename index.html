@@ -44,10 +44,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="src/assets/styles/base.css?v=35" />
-    <link rel="stylesheet" href="src/assets/styles/layout.css?v=35" />
-    <link rel="stylesheet" href="src/assets/styles/components.css?v=35" />
-    <link rel="stylesheet" href="src/assets/styles/features.css?v=35" />
+    <link rel="stylesheet" href="src/assets/styles/base.css?v=39" />
+    <link rel="stylesheet" href="src/assets/styles/layout.css?v=39" />
+    <link rel="stylesheet" href="src/assets/styles/components.css?v=39" />
+    <link rel="stylesheet" href="src/assets/styles/features.css?v=39" />
   </head>
 
   <body>
@@ -113,114 +113,13 @@
             >Đăng nhập</span
           >
         </button>
-        <div class="palette-wrap">
-          <button
-            class="btn--icon"
-            id="palette-toggle"
-            type="button"
-            title="Chọn bảng màu pastel"
-            aria-label="Chọn bảng màu pastel"
-            aria-expanded="false"
-            aria-controls="palette-popover"
-          >
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <circle cx="8.5" cy="10.5" r="1.2" fill="currentColor" stroke="none" />
-              <circle cx="12" cy="7.8" r="1.2" fill="currentColor" stroke="none" />
-              <circle cx="15.5" cy="10.5" r="1.2" fill="currentColor" stroke="none" />
-              <path d="M14.5 16.5c0-1.4 1.1-2.2 2.4-2.2 1.2 0 2.1.7 2.1 1.7 0 2.8-3 5-7 5" />
-            </svg>
-          </button>
-          <div class="palette-popover" id="palette-popover" role="region" aria-label="Chọn bảng màu pastel" hidden>
-            <p class="palette-popover__title">Bảng màu pastel</p>
-            <div class="palette-grid">
-              <button class="palette-option js-palette-option" data-palette="lavender" type="button" aria-pressed="true">
-                <span class="palette-swatches" aria-hidden="true">
-                  <span class="palette-swatch" style="background: #6e75d6"></span>
-                  <span class="palette-swatch" style="background: #d671a5"></span>
-                  <span class="palette-swatch" style="background: #faf7fc"></span>
-                </span>
-                Oải hương
-              </button>
-              <button class="palette-option js-palette-option" data-palette="mint" type="button" aria-pressed="false">
-                <span class="palette-swatches" aria-hidden="true">
-                  <span class="palette-swatch" style="background: #3b9b82"></span>
-                  <span class="palette-swatch" style="background: #78b89a"></span>
-                  <span class="palette-swatch" style="background: #f3faf7"></span>
-                </span>
-                Bạc hà
-              </button>
-              <button class="palette-option js-palette-option" data-palette="ocean" type="button" aria-pressed="false">
-                <span class="palette-swatches" aria-hidden="true">
-                  <span class="palette-swatch" style="background: #4b82c9"></span>
-                  <span class="palette-swatch" style="background: #72a7db"></span>
-                  <span class="palette-swatch" style="background: #f4f8fc"></span>
-                </span>
-                Xanh biển
-              </button>
-              <button class="palette-option js-palette-option" data-palette="peach" type="button" aria-pressed="false">
-                <span class="palette-swatches" aria-hidden="true">
-                  <span class="palette-swatch" style="background: #d4765b"></span>
-                  <span class="palette-swatch" style="background: #e2a452"></span>
-                  <span class="palette-swatch" style="background: #fcf7f4"></span>
-                </span>
-                Đào mật ong
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="contrast-wrap">
-          <button
-            class="btn--icon"
-            id="contrast-toggle"
-            type="button"
-            title="Điều chỉnh độ tương phản"
-            aria-label="Điều chỉnh độ tương phản"
-            aria-expanded="false"
-            aria-controls="contrast-popover"
-          >
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="12" cy="12" r="8.5" />
-              <path d="M12 3.5a8.5 8.5 0 000 17z" fill="currentColor" stroke="none" />
-            </svg>
-          </button>
-          <div class="contrast-popover" id="contrast-popover" role="region" aria-label="Điều chỉnh độ tương phản" hidden>
-            <div class="contrast-popover__head">
-              <span class="contrast-popover__title">Độ tương phản</span>
-              <span class="contrast-popover__badge" id="contrast-value">100%</span>
-            </div>
-            <input
-              class="contrast-slider"
-              id="contrast-range"
-              type="range"
-              min="90"
-              max="150"
-              step="5"
-              value="100"
-              aria-label="Mức độ tương phản"
-            />
-            <div class="contrast-presets">
-              <button class="contrast-preset js-contrast-preset" data-contrast="95" type="button" aria-pressed="false">Dịu nhẹ</button>
-              <button class="contrast-preset js-contrast-preset" data-contrast="100" type="button" aria-pressed="true">Chuẩn</button>
-              <button class="contrast-preset js-contrast-preset" data-contrast="130" type="button" aria-pressed="false">Rõ nét</button>
-            </div>
-            <div class="contrast-popover__foot">
-              <button class="contrast-reset" id="contrast-reset" type="button">Đặt lại mặc định</button>
-            </div>
-          </div>
-        </div>
-        <button class="btn--icon" id="theme-toggle" type="button" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4.2" />
-            <path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" />
-          </svg>
-        </button>
       </div>
 
       <nav class="tab-nav" role="tablist" aria-label="Khu vực nội dung">
         <button class="tab-nav__item" role="tab" aria-selected="true" data-panel="dashboard" type="button">Tổng quan</button>
         <button class="tab-nav__item" role="tab" aria-selected="false" data-panel="months" type="button">Đóng quỹ theo tháng</button>
         <button class="tab-nav__item" role="tab" aria-selected="false" data-panel="ledger" type="button">Sổ thu chi</button>
+        <button class="tab-nav__item" role="tab" aria-selected="false" data-panel="reports" type="button">Báo cáo</button>
         <button class="tab-nav__item admin-only" role="tab" aria-selected="false" data-panel="members" type="button">Thành viên</button>
         <button class="tab-nav__item admin-only" role="tab" aria-selected="false" data-panel="categories" type="button">
           Danh mục giao dịch
@@ -574,6 +473,37 @@
         <div class="text-muted mt-sm" id="ledger-count"></div>
       </section>
 
+      <!-- ==================== Báo cáo & Biểu đồ ==================== -->
+      <section class="tab-panel" id="panel-reports" role="tabpanel" aria-label="Báo cáo">
+        <div class="toolbar">
+          <select id="report-type" aria-label="Chọn loại báo cáo">
+            <option value="cashflow">1. Thu – Chi &amp; Số dư luỹ kế theo tháng</option>
+            <option value="expense-cat">2. Cơ cấu chi tiêu theo danh mục</option>
+            <option value="income-source">3. Cơ cấu nguồn thu</option>
+            <option value="dues-rate">4. Tỷ lệ hoàn thành đóng quỹ theo tháng</option>
+            <option value="members-top">5. Top đóng góp &amp; chuyên cần thành viên</option>
+          </select>
+          <select id="report-range" aria-label="Khoảng thời gian báo cáo">
+            <option value="6">6 tháng gần nhất</option>
+            <option value="12" selected>12 tháng gần nhất</option>
+            <option value="all">Tất cả thời gian</option>
+          </select>
+        </div>
+
+        <div class="grid grid--3" id="reports-kpi"></div>
+
+        <div class="card mt-sm" id="reports-chart-card">
+          <div class="card__header">
+            <h3 id="report-title">Báo cáo</h3>
+            <p id="report-subtitle"></p>
+          </div>
+          <div class="card__body">
+            <div class="report-chart-wrap" id="report-chart"></div>
+            <div class="report-legend" id="report-legend"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== Danh mục giao dịch (chỉ admin) ==================== -->
       <section class="tab-panel" id="panel-categories" role="tabpanel" aria-label="Danh mục giao dịch">
         <div class="card" style="margin-bottom: 16px">
@@ -838,6 +768,111 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+    <div class="ui-dock" role="toolbar" aria-label="Tuỳ chỉnh giao diện">
+      <div class="palette-wrap">
+        <button
+          class="btn--icon"
+          id="palette-toggle"
+          type="button"
+          title="Chọn bảng màu pastel"
+          aria-label="Chọn bảng màu pastel"
+          aria-expanded="false"
+          aria-controls="palette-popover"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="8.5" cy="10.5" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="7.8" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="15.5" cy="10.5" r="1.2" fill="currentColor" stroke="none" />
+            <path d="M14.5 16.5c0-1.4 1.1-2.2 2.4-2.2 1.2 0 2.1.7 2.1 1.7 0 2.8-3 5-7 5" />
+          </svg>
+        </button>
+        <div class="palette-popover" id="palette-popover" role="region" aria-label="Chọn bảng màu pastel" hidden>
+          <p class="palette-popover__title">Bảng màu pastel</p>
+          <div class="palette-grid">
+            <button class="palette-option js-palette-option" data-palette="lavender" type="button" aria-pressed="true">
+              <span class="palette-swatches" aria-hidden="true">
+                <span class="palette-swatch" style="background: #6e75d6"></span>
+                <span class="palette-swatch" style="background: #d671a5"></span>
+                <span class="palette-swatch" style="background: #faf7fc"></span>
+              </span>
+              Oải hương
+            </button>
+            <button class="palette-option js-palette-option" data-palette="mint" type="button" aria-pressed="false">
+              <span class="palette-swatches" aria-hidden="true">
+                <span class="palette-swatch" style="background: #3b9b82"></span>
+                <span class="palette-swatch" style="background: #78b89a"></span>
+                <span class="palette-swatch" style="background: #f3faf7"></span>
+              </span>
+              Bạc hà
+            </button>
+            <button class="palette-option js-palette-option" data-palette="ocean" type="button" aria-pressed="false">
+              <span class="palette-swatches" aria-hidden="true">
+                <span class="palette-swatch" style="background: #4b82c9"></span>
+                <span class="palette-swatch" style="background: #72a7db"></span>
+                <span class="palette-swatch" style="background: #f4f8fc"></span>
+              </span>
+              Xanh biển
+            </button>
+            <button class="palette-option js-palette-option" data-palette="peach" type="button" aria-pressed="false">
+              <span class="palette-swatches" aria-hidden="true">
+                <span class="palette-swatch" style="background: #d4765b"></span>
+                <span class="palette-swatch" style="background: #e2a452"></span>
+                <span class="palette-swatch" style="background: #fcf7f4"></span>
+              </span>
+              Đào mật ong
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="contrast-wrap">
+        <button
+          class="btn--icon"
+          id="contrast-toggle"
+          type="button"
+          title="Điều chỉnh độ tương phản"
+          aria-label="Điều chỉnh độ tương phản"
+          aria-expanded="false"
+          aria-controls="contrast-popover"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 3.5a8.5 8.5 0 000 17z" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+        <div class="contrast-popover" id="contrast-popover" role="region" aria-label="Điều chỉnh độ tương phản" hidden>
+          <div class="contrast-popover__head">
+            <span class="contrast-popover__title">Độ tương phản</span>
+            <span class="contrast-popover__badge" id="contrast-value">100%</span>
+          </div>
+          <input
+            class="contrast-slider"
+            id="contrast-range"
+            type="range"
+            min="90"
+            max="150"
+            step="5"
+            value="100"
+            aria-label="Mức độ tương phản"
+          />
+          <div class="contrast-presets">
+            <button class="contrast-preset js-contrast-preset" data-contrast="95" type="button" aria-pressed="false">Dịu nhẹ</button>
+            <button class="contrast-preset js-contrast-preset" data-contrast="100" type="button" aria-pressed="true">Chuẩn</button>
+            <button class="contrast-preset js-contrast-preset" data-contrast="130" type="button" aria-pressed="false">Rõ nét</button>
+          </div>
+          <div class="contrast-popover__foot">
+            <button class="contrast-reset" id="contrast-reset" type="button">Đặt lại mặc định</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn--icon" id="theme-toggle" type="button" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" />
+        </svg>
+      </button>
+    </div>
+
     <button class="scroll-top" id="scroll-top-btn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 19V5" />
@@ -845,6 +880,6 @@
       </svg>
     </button>
 
-    <script type="module" src="src/main.js?v=35"></script>
+    <script type="module" src="src/main.js?v=38"></script>
   </body>
 </html>

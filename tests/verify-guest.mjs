@@ -57,7 +57,7 @@ const tabsHien = () =>
 
 check('không còn thanh "chế độ chỉ xem"', await page.isVisible('#readonly-bar'), false);
 check('không còn nút Đăng nhập trong thanh đó', await page.$('#readonly-login'), null);
-check('khách thấy ba tab công khai', await tabsHien(), ['Tổng quan', 'Đóng quỹ theo tháng', 'Sổ thu chi']);
+check('khách thấy bốn tab công khai', await tabsHien(), ['Tổng quan', 'Đóng quỹ theo tháng', 'Sổ thu chi', 'Báo cáo']);
 check(
   'tab Thành viên chỉ dành cho admin',
   await page.$eval('[data-panel="members"]', (e) => getComputedStyle(e).display),
@@ -102,10 +102,11 @@ await page.fill('#login-password', 'MatKhauRatDai#2026');
 await page.click('#login-submit');
 await page.waitForTimeout(1800);
 
-check('admin thấy đủ năm tab', await tabsHien(), [
+check('admin thấy đủ sáu tab', await tabsHien(), [
   'Tổng quan',
   'Đóng quỹ theo tháng',
   'Sổ thu chi',
+  'Báo cáo',
   'Thành viên',
   'Danh mục giao dịch',
 ]);
@@ -157,6 +158,7 @@ check('người này vẫn không thấy tab admin', await tabsHien(), [
   'Tổng quan',
   'Đóng quỹ theo tháng',
   'Sổ thu chi',
+  'Báo cáo',
 ]);
 check('người này cũng không thấy Giao dịch gần đây', await page.isVisible('#recent-card'), false);
 

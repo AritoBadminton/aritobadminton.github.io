@@ -1018,8 +1018,8 @@ td.cell-name {
 
 .contrast-popover {
   position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
+  bottom: calc(100% + 10px);
+  left: 0;
   z-index: 50;
   width: 268px;
   padding: 14px 16px;
@@ -1154,8 +1154,8 @@ td.cell-name {
 
 .palette-popover {
   position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
+  bottom: calc(100% + 10px);
+  left: 0;
   z-index: 50;
   width: 244px;
   padding: 14px;
@@ -1165,6 +1165,37 @@ td.cell-name {
   box-shadow: var(--shadow-hover);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+}
+
+/* ---------- Thanh nổi tuỳ chỉnh giao diện góc dưới trái ---------- */
+
+.ui-dock {
+  position: fixed;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  left: 22px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  border: 1px solid color-mix(in srgb, var(--series-1) 24%, var(--border));
+  border-radius: 14px;
+  box-shadow: var(--shadow-hover);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@media (max-width: 560px) {
+  .ui-dock {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    left: 14px;
+  }
+
+  .scroll-top {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 .palette-popover[hidden] {
