@@ -485,12 +485,149 @@ function renderMembersTopReport() {
   qs('#report-legend').innerHTML = '';
 }
 
+/* ---------- 6. Tình hình tăng giảm người chơi / nghỉ theo tháng ---------- */
+
+function renderPlayerTrendReport() {
+  const allMonths = store.months.map((m) => m.month).sort();
+  const visibleSet = new Set(sliceMonthsByRange(allMonths));
+
+  let prevPlaying = null;
+  const rows = [];
+  allMonths.forEach((monthKey) => {
+    const members = getMonthMembers(monthKey);
+    let playing = 0;
+    let skipped = 0;
+    members.forEach((member) => {
+      if (getDuesStatus(monthKey, member) === DUES_STATUS.SKIPPED) skipped += 1;
+      else playing += 1;
+    });
+    const delta = prevPlaying === null ? 0 : playing - prevPlaying;
+    prevPlaying = playing;
+
+    if (visibleSet.has(monthKey)) {
+      rows.push({ month: monthKey, playing, skipped, total: playing + skipped, delta });
+    }
+  });
+
+  const latest = rows[rows.length - 1];
+  const avgPlaying = rows.length ? rows.reduce((s, r) => s + r.playing, 0) / rows.length : 0;
+  const maxPlaying = rows.length ? Math.max(...rows.map((r) => r.playing)) : 0;
+  const deltaText = !latest
+    ? ''
+    : latest.delta > 0
+      ? `+${latest.delta} người so với tháng trước`
+      : latest.delta < 0
+        ? `${latest.delta} người so với tháng trước`
+        : 'Không đổi so với tháng trước';
+
+  renderKpiRow([
+    {
+      label: 'Đang chơi tháng gần nhất',
+      value: latest ? `${latest.playing} người` : '—',
+      tone: !latest ? '' : latest.delta >= 0 ? 'stat-tile__value--positive' : 'stat-tile__value--negative',
+      note: deltaText,
+    },
+    {
+      label: 'Nghỉ tháng gần nhất',
+      value: latest ? `${latest.skipped} người` : '—',
+      note: latest ? `Trên tổng ${latest.total} thành viên` : '',
+    },
+    {
+      label: 'Trung bình người chơi/tháng',
+      value: `${avgPlaying.toFixed(1)} người`,
+      note: `Cao nhất: ${maxPlaying} người`,
+    },
+  ]);
+
+  qs('#report-title').textContent = 'Tình hình tăng giảm người chơi & người nghỉ';
+  qs('#report-subtitle').textContent = 'Cột xanh: Số người tham gia chơi · Cột cam: Số người nghỉ · Đường tím: Tổng danh sách tháng';
+
+  if (!rows.length) {
+    qs('#report-chart').innerHTML = '<p class="text-muted">Chưa có dữ liệu tháng nào.</p>';
+    qs('#report-legend').innerHTML = '';
+    return;
+  }
+
+  const W = 820;
+  const H = 300;
+  const pad = { top: 22, right: 24, bottom: 38, left: 44 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const maxVal = Math.max(1, ...rows.map((r) => r.total));
+  const yOf = (v) => pad.top + ((maxVal - v) / maxVal) * plotH;
+  const baseY = yOf(0);
+
+  const grid = [0, 0.25, 0.5, 0.75, 1]
+    .map((ratio) => {
+      const val = Math.round(maxVal * ratio);
+      const y = yOf(val);
+      return `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3" />
+        <text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="report-axis-text">${val}</text>`;
+    })
+    .join('');
+
+  const groupW = plotW / rows.length;
+  const barW = Math.min(18, Math.max(6, groupW * 0.28));
+
+  const bars = rows
+    .map((r, i) => {
+      const cx = pad.left + groupW * (i + 0.5);
+      const playH = Math.max(1, baseY - yOf(r.playing));
+      const skipH = Math.max(r.skipped ? 2 : 0, baseY - yOf(r.skipped));
+      const labelStep = rows.length > 14 ? 2 : 1;
+      const xLabel =
+        i % labelStep === 0 || i === rows.length - 1
+          ? `<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" class="report-axis-text">${escapeHtml(formatShortMonth(r.month))}</text>`
+          : '';
+      const signDelta = r.delta > 0 ? `+${r.delta}` : String(r.delta);
+      const tip = `${formatMonthLabel(r.month)} · Chơi: ${r.playing} (${signDelta}) · Nghỉ: ${r.skipped} · Tổng: ${r.total}`;
+
+      return `<rect x="${(cx - barW - 1.5).toFixed(1)}" y="${yOf(r.playing).toFixed(1)}" width="${barW}" height="${playH.toFixed(1)}" rx="3" fill="var(--series-3)" opacity="0.9"
+          data-tip="${escapeHtml(tip)}"></rect>
+        <rect x="${(cx + 1.5).toFixed(1)}" y="${yOf(r.skipped).toFixed(1)}" width="${barW}" height="${skipH.toFixed(1)}" rx="3" fill="var(--series-2)" opacity="0.88"
+          data-tip="${escapeHtml(tip)}"></rect>
+        ${xLabel}`;
+    })
+    .join('');
+
+  const linePoints = rows
+    .map((r, i) => `${(pad.left + groupW * (i + 0.5)).toFixed(1)},${yOf(r.total).toFixed(1)}`)
+    .join(' ');
+
+  const dots = rows
+    .map((r, i) => {
+      const cx = pad.left + groupW * (i + 0.5);
+      const cy = yOf(r.total);
+      const signDelta = r.delta > 0 ? `+${r.delta}` : String(r.delta);
+      const tip = `${formatMonthLabel(r.month)} · Tổng: ${r.total} (Chơi: ${r.playing}, ${signDelta})`;
+      return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="var(--surface)" stroke="var(--series-1)" stroke-width="2.4"
+        data-tip="${escapeHtml(tip)}"></circle>`;
+    })
+    .join('');
+
+  qs('#report-chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="report-svg" role="img" aria-label="Biểu đồ tăng giảm người chơi và người nghỉ">
+    ${grid}
+    ${bars}
+    <polyline fill="none" stroke="var(--series-1)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${linePoints}" />
+    ${dots}
+  </svg>`;
+
+  qs('#report-legend').innerHTML = `
+    <span class="report-legend__item"><i class="color-dot" style="background: var(--series-3)"></i>Số người chơi</span>
+    <span class="report-legend__item"><i class="color-dot" style="background: var(--series-2)"></i>Số người nghỉ</span>
+    <span class="report-legend__item"><i class="color-dot" style="background: var(--series-1)"></i>Tổng danh sách tháng</span>`;
+
+  bindChartTooltips(qs('#report-chart'));
+}
+
 const REPORT_RENDERERS = {
   cashflow: renderCashflowReport,
   'expense-cat': renderExpenseCategoriesReport,
   'income-source': renderIncomeSourcesReport,
   'dues-rate': renderDuesRateReport,
   'members-top': renderMembersTopReport,
+  'player-trend': renderPlayerTrendReport,
 };
 
 /** Vẽ lại báo cáo đang chọn. */
