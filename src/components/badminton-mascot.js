@@ -165,29 +165,30 @@ export function initBadmintonMascot() {
     { shirt: 'var(--series-3)', hat: '#2f2944', flag: 'var(--series-5)' },
     { shirt: 'var(--series-4)', hat: '#4a3f66', flag: 'var(--series-2)' },
   ];
+  const DOUBLED_STANDING = [...SPECTATOR_STYLES, ...SPECTATOR_STYLES];
 
   const renderCrowdGroup = (list, offset) =>
     list
       .map(
         (spec, idx) =>
-          `<div class="mascot-spectator mascot-spectator--${offset + idx + 1}">${buildSpectatorSvg(spec)}</div>`,
+          `<div class="mascot-spectator mascot-spectator--${((offset + idx) % 10) + 1}">${buildSpectatorSvg(spec)}</div>`,
       )
       .join('');
 
   const crowdLeft = document.createElement('div');
   crowdLeft.className = 'mascot-crowd';
-  crowdLeft.innerHTML = renderCrowdGroup(SPECTATOR_STYLES.slice(0, 5), 0);
+  crowdLeft.innerHTML = renderCrowdGroup(DOUBLED_STANDING.slice(0, 10), 0);
 
   const crowdRight = document.createElement('div');
   crowdRight.className = 'mascot-crowd';
-  crowdRight.innerHTML = renderCrowdGroup(SPECTATOR_STYLES.slice(5, 10), 5);
+  crowdRight.innerHTML = renderCrowdGroup(DOUBLED_STANDING.slice(10, 20), 5);
 
   const renderBleacherBench = (list, offset) => `
     <div class="mascot-bench-seats">
       ${list
         .map(
           (spec, idx) =>
-            `<div class="mascot-seated mascot-spectator--${offset + idx + 1}">${buildSeatedSpectatorSvg(spec)}</div>`,
+            `<div class="mascot-seated mascot-spectator--${((offset + idx) % 10) + 1}">${buildSeatedSpectatorSvg(spec)}</div>`,
         )
         .join('')}
     </div>
@@ -203,14 +204,15 @@ export function initBadmintonMascot() {
     { shirt: 'var(--series-1)', hair: '#2f2944', pom: 'var(--series-3)' },
     { shirt: 'var(--series-3)', hair: '#3d3357', pom: 'var(--series-5)' },
   ];
+  const DOUBLED_SEATED = [...SEATED_STYLES, ...SEATED_STYLES];
 
   const bleacherLeft = document.createElement('div');
   bleacherLeft.className = 'mascot-bleacher';
-  bleacherLeft.innerHTML = renderBleacherBench(SEATED_STYLES.slice(0, 4), 0);
+  bleacherLeft.innerHTML = renderBleacherBench(DOUBLED_SEATED.slice(0, 8), 0);
 
   const bleacherRight = document.createElement('div');
   bleacherRight.className = 'mascot-bleacher';
-  bleacherRight.innerHTML = renderBleacherBench(SEATED_STYLES.slice(4, 8), 4);
+  bleacherRight.innerHTML = renderBleacherBench(DOUBLED_SEATED.slice(8, 16), 4);
 
   const cheerBadgeLeft = document.createElement('div');
   cheerBadgeLeft.className = 'mascot-cheer-badge';
@@ -225,6 +227,12 @@ export function initBadmintonMascot() {
 
   const nameRight = document.createElement('div');
   nameRight.className = 'mascot-player-name mascot-player-name--right';
+
+  const quoteLeft = document.createElement('div');
+  quoteLeft.className = 'mascot-player-quote';
+
+  const quoteRight = document.createElement('div');
+  quoteRight.className = 'mascot-player-quote mascot-player-quote--right';
 
   const referee = document.createElement('div');
   referee.className = 'mascot-referee';
@@ -260,6 +268,8 @@ export function initBadmintonMascot() {
     playerRight,
     nameLeft,
     nameRight,
+    quoteLeft,
+    quoteRight,
     shuttle,
   );
   document.body.appendChild(stage);
@@ -276,6 +286,17 @@ export function initBadmintonMascot() {
     (name) => `Cú đập chất lượng ${name} ơi!`,
     () => 'Đội bóng đỏ nào đó còn 1-10!',
   ];
+  const SMASH_QUOTES = [
+    'Hey, ta là nhà vô địch!',
+    'Lin Dan là bạn chí cốt của ta!',
+    'Lee Chong Wei còn phải kết thân với ta!',
+    'Cú đập 400km/h nè!',
+    'Đỡ được pha này mới tài!',
+    'Pha này không trượt phát nào!',
+    'Phong độ là nhất thời, đẳng cấp là mãi mãi!',
+    'Luyện công cả tuần chỉ chờ pha này!',
+    'Cầu lông là chân ái!',
+  ];
   const FAULT_TYPES = [
     { key: 'net', text: 'Tuýt! Lỗi chạm lưới!' },
     { key: 'out', text: 'Tuýt! Ngoài sân!' },
@@ -283,6 +304,8 @@ export function initBadmintonMascot() {
   ];
   let cheerLeftTimer = 0;
   let cheerRightTimer = 0;
+  let quoteLeftTimer = 0;
+  let quoteRightTimer = 0;
   let nextAutoCheerAt = 1800;
   let faultPauseTimer = 0;
   let activeFault = null;
@@ -338,17 +361,31 @@ export function initBadmintonMascot() {
     if (side === 'left') {
       cheerBadgeLeft.textContent = buildCheer(leftPlayerName);
       cheerBadgeLeft.classList.add('is-visible');
-      cheerLeftTimer = 1700;
+      cheerLeftTimer = 3500;
     } else {
       cheerBadgeRight.textContent = buildCheer(rightPlayerName);
       cheerBadgeRight.classList.add('is-visible');
-      cheerRightTimer = 1700;
+      cheerRightTimer = 3500;
+    }
+  };
+
+  const showPlayerQuote = (side) => {
+    const text = SMASH_QUOTES[Math.floor(Math.random() * SMASH_QUOTES.length)];
+    if (side === 'left') {
+      quoteLeft.textContent = text;
+      quoteLeft.classList.add('is-visible');
+      quoteLeftTimer = 3800;
+    } else {
+      quoteRight.textContent = text;
+      quoteRight.classList.add('is-visible');
+      quoteRightTimer = 3800;
     }
   };
 
   const smashFrom = (side) => {
     powerSmash = true;
     showCrowdCheer(side);
+    showPlayerQuote(side);
     if (side === 'left') {
       jumpLeft = 1;
       playerLeft.classList.add('is-smashing');
@@ -417,6 +454,7 @@ export function initBadmintonMascot() {
       } else {
         jumpRight = 1;
         playerRight.classList.add('is-smashing');
+        if (Math.random() < 0.35) showPlayerQuote('right');
       }
     } else if (faultPauseTimer === 0 && flightT <= 0) {
       flightT = 0;
@@ -428,6 +466,7 @@ export function initBadmintonMascot() {
       } else {
         jumpLeft = 1;
         playerLeft.classList.add('is-smashing');
+        if (Math.random() < 0.35) showPlayerQuote('left');
       }
     }
 
@@ -449,7 +488,7 @@ export function initBadmintonMascot() {
 
     if (elapsed >= nextAutoCheerAt) {
       showCrowdCheer(Math.random() < 0.5 ? 'left' : 'right');
-      nextAutoCheerAt = elapsed + 2800 + Math.random() * 2400;
+      nextAutoCheerAt = elapsed + 4200 + Math.random() * 2600;
     }
 
     if (cheerLeftTimer > 0) {
@@ -460,24 +499,34 @@ export function initBadmintonMascot() {
       cheerRightTimer = Math.max(0, cheerRightTimer - dt);
       if (cheerRightTimer === 0) cheerBadgeRight.classList.remove('is-visible');
     }
+    if (quoteLeftTimer > 0) {
+      quoteLeftTimer = Math.max(0, quoteLeftTimer - dt);
+      if (quoteLeftTimer === 0) quoteLeft.classList.remove('is-visible');
+    }
+    if (quoteRightTimer > 0) {
+      quoteRightTimer = Math.max(0, quoteRightTimer - dt);
+      if (quoteRightTimer === 0) quoteRight.classList.remove('is-visible');
+    }
 
     playerLeft.style.transform = `translate3d(${leftBase.toFixed(1)}px, ${leftY.toFixed(1)}px, 0) scaleX(1)`;
     playerRight.style.transform = `translate3d(${rightBase.toFixed(1)}px, ${rightY.toFixed(1)}px, 0) scaleX(-1)`;
     nameLeft.style.transform = `translate3d(${(leftBase + 29).toFixed(1)}px, ${(leftY - 60).toFixed(1)}px, 0) translateX(-50%)`;
     nameRight.style.transform = `translate3d(${(rightBase + 29).toFixed(1)}px, ${(rightY - 60).toFixed(1)}px, 0) translateX(-50%)`;
+    quoteLeft.style.transform = `translate3d(${(leftBase + 29).toFixed(1)}px, ${(leftY - 82).toFixed(1)}px, 0) translateX(-50%)`;
+    quoteRight.style.transform = `translate3d(${(rightBase + 29).toFixed(1)}px, ${(rightY - 82).toFixed(1)}px, 0) translateX(-50%)`;
     net.style.transform = `translate3d(${(centerX + 12).toFixed(1)}px, 0, 0)`;
 
-    const leftCrowdX = Math.max(minX + 64, centerX - 195);
-    const rightCrowdX = Math.min(maxX - 185, centerX + 58);
+    const leftCrowdX = Math.max(minX + 54, centerX - 315);
+    const rightCrowdX = Math.min(maxX - 285, centerX + 56);
     crowdLeft.style.transform = `translate3d(${leftCrowdX.toFixed(1)}px, 0, 0)`;
     crowdRight.style.transform = `translate3d(${rightCrowdX.toFixed(1)}px, 0, 0)`;
-    bleacherLeft.style.transform = `translate3d(${(leftCrowdX + 12).toFixed(1)}px, 0, 0)`;
-    bleacherRight.style.transform = `translate3d(${(rightCrowdX + 12).toFixed(1)}px, 0, 0)`;
+    bleacherLeft.style.transform = `translate3d(${(leftCrowdX + 24).toFixed(1)}px, 0, 0)`;
+    bleacherRight.style.transform = `translate3d(${(rightCrowdX + 24).toFixed(1)}px, 0, 0)`;
     referee.style.transform = `translate3d(${(centerX - 18).toFixed(1)}px, 0, 0)`;
     scoreboard.style.transform = `translate3d(${(centerX + 4).toFixed(1)}px, -68px, 0) translateX(-50%)`;
     refBadge.style.transform = `translate3d(${(centerX - 30).toFixed(1)}px, -94px, 0)`;
-    cheerBadgeLeft.style.transform = `translate3d(${(leftCrowdX + 46).toFixed(1)}px, -82px, 0)`;
-    cheerBadgeRight.style.transform = `translate3d(${(rightCrowdX + 46).toFixed(1)}px, -82px, 0)`;
+    cheerBadgeLeft.style.transform = `translate3d(${(leftCrowdX + 86).toFixed(1)}px, -82px, 0)`;
+    cheerBadgeRight.style.transform = `translate3d(${(rightCrowdX + 86).toFixed(1)}px, -82px, 0)`;
 
     // Toạ độ quả cầu: bình thường bay parabol qua lưới; khi phạm lỗi thì rơi đúng vị trí lỗi.
     const startX = leftBase + 46;

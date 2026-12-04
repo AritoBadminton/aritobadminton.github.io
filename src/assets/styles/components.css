@@ -1230,14 +1230,14 @@ td.cell-name {
   left: 0;
   display: flex;
   align-items: flex-end;
-  gap: 2px;
+  gap: 0;
   pointer-events: none;
   will-change: transform;
 }
 
 .mascot-spectator {
-  width: 32px;
-  height: 36px;
+  width: 28px;
+  height: 32px;
 }
 
 .mascot-bleacher {
@@ -1254,17 +1254,17 @@ td.cell-name {
 .mascot-bench-seats {
   display: flex;
   align-items: flex-end;
-  gap: 2px;
+  gap: 0;
   margin-bottom: -5px;
 }
 
 .mascot-seated {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
 }
 
 .mascot-bench-plank {
-  width: 136px;
+  width: 216px;
   height: 6px;
   background: color-mix(in srgb, var(--series-4) 45%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--series-4) 60%, var(--border-strong));
@@ -1450,6 +1450,33 @@ td.cell-name {
 }
 
 .mascot-player-name.is-visible {
+  opacity: 1;
+}
+
+.mascot-player-quote {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  border: 1px solid color-mix(in srgb, var(--series-1) 40%, var(--border));
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+.mascot-player-quote--right {
+  border-color: color-mix(in srgb, var(--series-3) 45%, var(--border));
+}
+
+.mascot-player-quote.is-visible {
   opacity: 1;
 }
 
