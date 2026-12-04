@@ -44,10 +44,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="src/assets/styles/base.css?v=32" />
-    <link rel="stylesheet" href="src/assets/styles/layout.css?v=32" />
-    <link rel="stylesheet" href="src/assets/styles/components.css?v=32" />
-    <link rel="stylesheet" href="src/assets/styles/features.css?v=32" />
+    <link rel="stylesheet" href="src/assets/styles/base.css?v=34" />
+    <link rel="stylesheet" href="src/assets/styles/layout.css?v=34" />
+    <link rel="stylesheet" href="src/assets/styles/components.css?v=34" />
+    <link rel="stylesheet" href="src/assets/styles/features.css?v=34" />
   </head>
 
   <body>
@@ -113,6 +113,46 @@
             >Đăng nhập</span
           >
         </button>
+        <div class="contrast-wrap">
+          <button
+            class="btn--icon"
+            id="contrast-toggle"
+            type="button"
+            title="Điều chỉnh độ tương phản"
+            aria-label="Điều chỉnh độ tương phản"
+            aria-expanded="false"
+            aria-controls="contrast-popover"
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 3.5a8.5 8.5 0 000 17z" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+          <div class="contrast-popover" id="contrast-popover" role="region" aria-label="Điều chỉnh độ tương phản" hidden>
+            <div class="contrast-popover__head">
+              <span class="contrast-popover__title">Độ tương phản</span>
+              <span class="contrast-popover__badge" id="contrast-value">100%</span>
+            </div>
+            <input
+              class="contrast-slider"
+              id="contrast-range"
+              type="range"
+              min="90"
+              max="150"
+              step="5"
+              value="100"
+              aria-label="Mức độ tương phản"
+            />
+            <div class="contrast-presets">
+              <button class="contrast-preset js-contrast-preset" data-contrast="95" type="button" aria-pressed="false">Dịu nhẹ</button>
+              <button class="contrast-preset js-contrast-preset" data-contrast="100" type="button" aria-pressed="true">Chuẩn</button>
+              <button class="contrast-preset js-contrast-preset" data-contrast="130" type="button" aria-pressed="false">Rõ nét</button>
+            </div>
+            <div class="contrast-popover__foot">
+              <button class="contrast-reset" id="contrast-reset" type="button">Đặt lại mặc định</button>
+            </div>
+          </div>
+        </div>
         <button class="btn--icon" id="theme-toggle" type="button" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <circle cx="12" cy="12" r="4.2" />
@@ -749,6 +789,6 @@
       </svg>
     </button>
 
-    <script type="module" src="src/main.js"></script>
+    <script type="module" src="src/main.js?v=34"></script>
   </body>
 </html>

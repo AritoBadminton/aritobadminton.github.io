@@ -11,13 +11,37 @@
   --surface-2: #f4eff9;
 
   /* Đường viền pastel mềm */
-  --border: #e7dff0;
-  --border-strong: #d1c4e0;
+  --border-base: #e7dff0;
+  --border-strong-base: #d1c4e0;
 
   /* Chữ tím than đậm bảo đảm độ tương phản >= 4.5:1 */
-  --text: #27233a;
-  --text-2: #564f6e;
-  --text-3: #6e6685;
+  --text-base: #27233a;
+  --text-2-base: #564f6e;
+  --text-3-base: #6e6685;
+  --contrast-ink: #0a0812;
+
+  /* Điều chỉnh độ tương phản động qua thanh trượt */
+  --contrast-boost: 0%;
+  --contrast-soften: 0%;
+  --glass-alpha: 42%;
+
+  --border: color-mix(in srgb, var(--text-3-base) var(--contrast-boost), var(--border-base));
+  --border-strong: color-mix(in srgb, var(--text-2-base) var(--contrast-boost), var(--border-strong-base));
+  --text: color-mix(
+    in srgb,
+    var(--contrast-ink) var(--contrast-boost),
+    color-mix(in srgb, var(--bg) var(--contrast-soften), var(--text-base))
+  );
+  --text-2: color-mix(
+    in srgb,
+    var(--contrast-ink) var(--contrast-boost),
+    color-mix(in srgb, var(--bg) var(--contrast-soften), var(--text-2-base))
+  );
+  --text-3: color-mix(
+    in srgb,
+    var(--text-base) var(--contrast-boost),
+    color-mix(in srgb, var(--bg) var(--contrast-soften), var(--text-3-base))
+  );
 
   /* Bảng màu pastel cho chuỗi dữ liệu, nút và danh mục */
   --series-1: #6e75d6;
@@ -44,11 +68,12 @@
     --bg: #171522;
     --surface: #211e30;
     --surface-2: #2a263c;
-    --border: #37324e;
-    --border-strong: #4b4469;
-    --text: #f6f3fb;
-    --text-2: #cbc4de;
-    --text-3: #9b92b5;
+    --border-base: #37324e;
+    --border-strong-base: #4b4469;
+    --text-base: #f6f3fb;
+    --text-2-base: #cbc4de;
+    --text-3-base: #9b92b5;
+    --contrast-ink: #ffffff;
     --series-1: #969ef2;
     --series-2: #f6ad97;
     --series-3: #6bd1b4;
@@ -68,11 +93,12 @@
   --bg: #171522;
   --surface: #211e30;
   --surface-2: #2a263c;
-  --border: #37324e;
-  --border-strong: #4b4469;
-  --text: #f6f3fb;
-  --text-2: #cbc4de;
-  --text-3: #9b92b5;
+  --border-base: #37324e;
+  --border-strong-base: #4b4469;
+  --text-base: #f6f3fb;
+  --text-2-base: #cbc4de;
+  --text-3-base: #9b92b5;
+  --contrast-ink: #ffffff;
   --series-1: #969ef2;
   --series-2: #f6ad97;
   --series-3: #6bd1b4;

@@ -6,6 +6,7 @@
  */
 
 import { initCategoryView, renderCategoryGrid } from './components/category-view.js';
+import { initContrastControl } from './components/contrast-control.js';
 import { initDashboardView, renderDashboard } from './components/dashboard-view.js';
 import { initHealthQuote } from './components/health-quote.js';
 import { initLedgerView, renderLedger, renderLedgerFilters } from './components/ledger-view.js';
@@ -110,22 +111,28 @@ async function startStaticMode() {
 
 /** Gắn phím tắt Ctrl+F (hoặc Cmd+F) để trỏ thẳng vào ô tìm kiếm của tab đang mở. */
 function initSearchHotkey() {
-  document.addEventListener('keydown', (event) => {
-    if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
-    if (event.key.toLowerCase() !== 'f') return;
+  window.addEventListener(
+    'keydown',
+    (event) => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+      if (event.code !== 'KeyF' && event.key.toLowerCase() !== 'f') return;
 
-    const searchInput = qs('.tab-panel.is-active input[type="search"]');
-    if (!searchInput || searchInput.offsetParent === null) return;
+      const searchInput = qs('.tab-panel.is-active input[type="search"]');
+      if (!searchInput || searchInput.offsetParent === null) return;
 
-    event.preventDefault();
-    searchInput.focus();
-    searchInput.select();
-  });
+      event.preventDefault();
+      event.stopPropagation();
+      searchInput.focus();
+      searchInput.select();
+    },
+    { capture: true },
+  );
 }
 
 /** Khởi động ứng dụng. */
 async function bootstrap() {
   initThemeToggle();
+  initContrastControl();
   initTabNav();
   initDashboardView();
   initLoginModal();
