@@ -373,7 +373,7 @@ export function initBadmintonMascot() {
     if (forceSmash || wasHighLob) {
       powerSmash = true;
       wasHighLob = false;
-      currentArc = 20;
+      currentArc = 44;
       currentSpeed = 0.00128;
       shuttle.classList.add('is-whooshing');
       smashRingTimer = 360;
@@ -385,17 +385,17 @@ export function initBadmintonMascot() {
     shuttle.classList.remove('is-whooshing');
     const roll = Math.random();
     if (roll < 0.34) {
-      // Lốp cầu cao gấp đôi để pha sau nhảy đập xé gió
+      // Lốp cầu cao hẳn lên trên đầu khán đài để pha sau nhảy đập xé gió
       wasHighLob = true;
-      currentArc = 72 + Math.random() * 16;
+      currentArc = 88 + Math.random() * 18;
       currentSpeed = 0.00054;
     } else if (roll < 0.68) {
-      // Đánh cầu thấp sát lưới
-      currentArc = 14 + Math.random() * 8;
+      // Đánh cầu tầm trung vượt mép trên khán đài
+      currentArc = 42 + Math.random() * 10;
       currentSpeed = 0.00086;
     } else {
-      // Phông cầu trung bình
-      currentArc = 32 + Math.random() * 12;
+      // Phông cầu cao vừa
+      currentArc = 58 + Math.random() * 14;
       currentSpeed = 0.0007;
     }
   };
