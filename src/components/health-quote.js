@@ -40,7 +40,10 @@ export function initHealthQuote() {
   if (!subtitle) return;
 
   const updateQuote = () => {
-    subtitle.textContent = pickNextQuote();
+    const track = document.createElement('span');
+    track.className = 'app-header__quote-track';
+    track.textContent = pickNextQuote();
+    subtitle.replaceChildren(track);
   };
 
   subtitle.title = 'Bấm để xem câu nói khác về sức khoẻ';
