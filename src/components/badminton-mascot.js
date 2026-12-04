@@ -274,12 +274,18 @@ export function initBadmintonMascot() {
     (name) => `Mãi keo ${name} ơi!`,
     (name) => `Gánh team ${name} ơi!`,
     (name) => `Cú đập chất lượng ${name} ơi!`,
+    () => 'Đội bóng đỏ nào đó còn 1-10!',
   ];
-  const FAULTS = ['Tuýt! Lỗi chạm lưới!', 'Tuýt! Ngoài sân!', 'Tuýt! Đánh hỏng!'];
+  const FAULT_TYPES = [
+    { key: 'net', text: 'Tuýt! Lỗi chạm lưới!' },
+    { key: 'out', text: 'Tuýt! Ngoài sân!' },
+    { key: 'mishit', text: 'Tuýt! Đánh hỏng!' },
+  ];
   let cheerLeftTimer = 0;
   let cheerRightTimer = 0;
   let nextAutoCheerAt = 1800;
   let faultPauseTimer = 0;
+  let activeFault = null;
   let rallyCount = 0;
   let nextFaultAt = 5;
   let namesPicked = false;
@@ -373,6 +379,7 @@ export function initBadmintonMascot() {
     if (faultPauseTimer > 0) {
       faultPauseTimer = Math.max(0, faultPauseTimer - dt);
       if (faultPauseTimer === 0) {
+        activeFault = null;
         referee.classList.remove('is-whistling');
         refBadge.classList.remove('is-visible');
       }
@@ -385,8 +392,10 @@ export function initBadmintonMascot() {
       nextFaultAt = 4 + Math.floor(Math.random() * 4);
       faultPauseTimer = 1450;
       powerSmash = false;
+      const chosen = FAULT_TYPES[Math.floor(Math.random() * FAULT_TYPES.length)];
+      activeFault = { key: chosen.key, side };
       referee.classList.add('is-whistling');
-      refBadge.textContent = FAULTS[Math.floor(Math.random() * FAULTS.length)];
+      refBadge.textContent = chosen.text;
       refBadge.classList.add('is-visible');
       if (side === 'left') {
         scoreRight += 1;
@@ -470,13 +479,29 @@ export function initBadmintonMascot() {
     cheerBadgeLeft.style.transform = `translate3d(${(leftCrowdX + 46).toFixed(1)}px, -82px, 0)`;
     cheerBadgeRight.style.transform = `translate3d(${(rightCrowdX + 46).toFixed(1)}px, -82px, 0)`;
 
-    // Toạ độ parabol của quả cầu bay qua lưới từ vợt VĐV trái sang vợt VĐV phải
+    // Toạ độ quả cầu: bình thường bay parabol qua lưới; khi phạm lỗi thì rơi đúng vị trí lỗi.
     const startX = leftBase + 46;
     const endX = rightBase + 10;
-    const shuttleX = startX + (endX - startX) * flightT;
+    let shuttleX = startX + (endX - startX) * flightT;
     const arcHeight = powerSmash ? 44 : 36;
-    const shuttleY = faultPauseTimer > 0 ? -6 : -28 - Math.sin(flightT * Math.PI) * arcHeight;
-    const angle = flightDir === 1 ? -18 + flightT * 42 : 198 - (1 - flightT) * 42;
+    let shuttleY = -28 - Math.sin(flightT * Math.PI) * arcHeight;
+    let angle = flightDir === 1 ? -18 + flightT * 42 : 198 - (1 - flightT) * 42;
+
+    if (faultPauseTimer > 0 && activeFault) {
+      if (activeFault.key === 'net') {
+        shuttleX = centerX + 18;
+        shuttleY = -12;
+        angle = 90;
+      } else if (activeFault.key === 'out') {
+        shuttleX = activeFault.side === 'left' ? leftBase - 24 : rightBase + 68;
+        shuttleY = -4;
+        angle = activeFault.side === 'left' ? 160 : 20;
+      } else {
+        shuttleX = activeFault.side === 'left' ? leftBase + 38 : rightBase + 14;
+        shuttleY = -4;
+        angle = 85;
+      }
+    }
 
     shuttle.style.transform = `translate3d(${shuttleX.toFixed(1)}px, ${shuttleY.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
 
