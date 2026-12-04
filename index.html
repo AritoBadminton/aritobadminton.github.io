@@ -119,7 +119,7 @@
         <button class="tab-nav__item" role="tab" aria-selected="true" data-panel="dashboard" type="button">Tổng quan</button>
         <button class="tab-nav__item" role="tab" aria-selected="false" data-panel="months" type="button">Đóng quỹ theo tháng</button>
         <button class="tab-nav__item" role="tab" aria-selected="false" data-panel="ledger" type="button">Sổ thu chi</button>
-        <button class="tab-nav__item" role="tab" aria-selected="false" data-panel="reports" type="button">Báo cáo</button>
+        <button class="tab-nav__item admin-only" role="tab" aria-selected="false" data-panel="reports" type="button">Báo cáo</button>
         <button class="tab-nav__item admin-only" role="tab" aria-selected="false" data-panel="members" type="button">Thành viên</button>
         <button class="tab-nav__item admin-only" role="tab" aria-selected="false" data-panel="categories" type="button">
           Danh mục giao dịch
@@ -474,7 +474,7 @@
       </section>
 
       <!-- ==================== Báo cáo & Biểu đồ ==================== -->
-      <section class="tab-panel" id="panel-reports" role="tabpanel" aria-label="Báo cáo">
+      <section class="tab-panel admin-only" id="panel-reports" role="tabpanel" aria-label="Báo cáo">
         <div class="toolbar">
           <select id="report-type" aria-label="Chọn loại báo cáo">
             <option value="cashflow">1. Thu – Chi &amp; Số dư luỹ kế theo tháng</option>
